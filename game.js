@@ -88,7 +88,8 @@ const time = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart
 function layout() {
   const d = V.d = Math.min(window.devicePixelRatio || 1, 3); V.W = innerWidth; V.H = innerHeight; const W = Math.round(V.W * d), H = Math.round(V.H * d);
   V.s = Math.max(1, Math.round(Math.sqrt(W * H / 104000))); V.w = Math.ceil(W / V.s); V.h = Math.ceil(H / V.s); V.tall = H > W;
-  cv.width = W; cv.height = H; lo.width = V.w; lo.height = V.h; out.imageSmoothingEnabled = g.imageSmoothingEnabled = false;
+  cv.width = lo.width = V.w; cv.height = lo.height = V.h; cv.style.transform = `scale(${V.s / d})`; // the browser scales it up: a full-size canvas halves the frame rate on slow devices, and width/height get rounded
+  out.imageSmoothingEnabled = g.imageSmoothingEnabled = false;
   const u = V.s / d; document.documentElement.style.setProperty('--u', Math.max(2, Math.round(u)) + 'px'); document.documentElement.style.setProperty('--k', V.kit = Math.max(1.5, Math.min(2.5, u * .75)));
   if (st) { st.vw = V.w; st.vh = V.h; } V.dark = null; fx.weather = Array.from({ length: 34 }, () => ({ x: Math.random() * V.w, y: Math.random() * V.h, v: .5 + Math.random() }));
 }
@@ -246,7 +247,7 @@ function draw() {
     if (S[o.k]) sprite(S[o.k], 0, 0, u, v + 6); else { disc(u, v, 7, ART.INK); disc(u, v, 6, '#e0603a'); g.fillStyle = '#fff'; g.fillRect(u - 1, v - 4, 2, 5); g.fillRect(u - 1, v + 2, 2, 2); } g.fillStyle = C.i; g.fillRect(Math.round(u + Math.cos(a) * 10) - 1, Math.round(v + Math.sin(a) * 10) - 1, 3, 3);
   }
   if (red > 0) { g.globalAlpha = red * .28; g.fillStyle = '#b0303f'; g.fillRect(0, 0, V.w, V.h); } if (white > 0) { g.globalAlpha = white * .5; g.fillStyle = '#fff6e0'; g.fillRect(0, 0, V.w, V.h); } g.globalAlpha = 1;
-  out.drawImage(lo, 0, 0, V.w * V.s, V.h * V.s);
+  out.drawImage(lo, 0, 0);
 }
 
 // ---------- on-screen numbers ----------
