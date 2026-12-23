@@ -86,7 +86,7 @@ const time = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart
 
 // ---------- screen ----------
 function layout() {
-  const d = V.d = Math.min(window.devicePixelRatio || 1, 3); V.W = innerWidth; V.H = innerHeight; const W = Math.round(V.W * d), H = Math.round(V.H * d);
+  const d = V.d = Math.min(window.devicePixelRatio || 1, 3); V.W = innerWidth || 1; V.H = innerHeight || 1; const W = Math.round(V.W * d), H = Math.round(V.H * d);
   V.s = Math.max(1, Math.round(Math.sqrt(W * H / 104000))); V.w = Math.ceil(W / V.s); V.h = Math.ceil(H / V.s); V.tall = H > W;
   cv.width = lo.width = V.w; cv.height = lo.height = V.h; cv.style.transform = `scale(${V.s / d})`; // the browser scales it up: a full-size canvas halves the frame rate on slow devices, and width/height get rounded
   out.imageSmoothingEnabled = g.imageSmoothingEnabled = false;
@@ -451,6 +451,7 @@ function coach() { // four short hints, each shown once ever
 // ---------- loop ----------
 let then = performance.now();
 function tick(now) {
+  requestAnimationFrame(tick); // first, so one bad frame cannot stop the game for good
   const rawDt = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; if (mode !== 'rest') clock += rawDt;
   if (mode === 'play') {
     acc += rawDt * (slow > 0 ? .3 : 1) * pace * speed; slow = Math.max(0, slow - rawDt);
@@ -467,7 +468,7 @@ function tick(now) {
     shake = shake < .3 ? 0 : shake * (1 - Math.min(1, 8 * rawDt)); red = Math.max(0, red - rawDt * 3); white = Math.max(0, white - rawDt * 2);
   }
   if (sayFor > 0 && (sayFor -= rawDt) <= 0) $('#say').classList.remove('on');
-  draw(); requestAnimationFrame(tick);
+  draw();
 }
 $('#pause').innerHTML = SVG.pause; $('#less').innerHTML = SVG.left; $('#more').innerHTML = SVG.right; $('#dash img').outerHTML = px('boots', 4); speak2(save.lang);
 document.body.classList.toggle('touch', matchMedia('(pointer: coarse)').matches);
