@@ -24,9 +24,9 @@
 <h1 id="title">Rattle<br>wood</h1>
 <div id="camp" class="panel" hidden>
   <div id="tools"><button id="tongue" class="plain" data-l="lang"></button><button class="sq sound"></button><div id="langs" hidden></div></div>
-  <div class="tabs"><button data-tab="heroes" data-t="heroes"></button><button data-tab="shop" data-t="shop"></button><button data-tab="guide" data-t="guide"></button><span id="bank"></span></div>
+  <div class="tabs"><button data-tab="heroes" data-t="heroes"></button><button data-tab="shop" data-t="shop"></button><button data-tab="guide" data-t="guide"></button><button id="flag" data-tab="goals" data-l="goals"></button><span id="bank"></span></div>
   <div id="body"><div id="heroes"><div id="grid"></div><div id="who"></div></div>
-  <div id="shop" hidden></div><div id="guide" class="book" hidden></div>
+  <div id="shop" hidden></div><div id="guide" class="book" hidden></div><div id="goals" class="book" hidden></div>
   <div id="where" hidden><div id="ways"></div><div id="hard"></div><div id="land"><button class="sq" id="less" aria-label="&lt;"></button><div id="area"><canvas></canvas><b></b></div><button class="sq" id="more" aria-label="&gt;"></button></div><div id="maps"></div><p id="info"></p></div></div>
   <div id="go"><button id="place" class="plain"></button><button class="plain gear"></button><button id="play" class="main"></button><p id="tip" hidden></p></div>
 </div>
@@ -34,9 +34,10 @@
 <div id="level" class="over" hidden><h2 data-t="levelUp"></h2><div id="cards"></div><p id="adnote"></p></div>
 <div id="ad" class="over" hidden><div class="panel box"><h2></h2><p id="adsay"></p><div id="adbar"><i></i></div><p id="adleft"></p><button id="adskip" class="plain" data-t="adSkip"></button></div></div>
 <div id="boost" class="over" hidden><div class="panel box"><h2 data-t="pace"></h2><p id="boostsay"></p><div class="row"><button class="plain" data-pace="1">x1</button><button class="plain" data-pace="2">x2</button></div><button id="x3" class="roll plain film"></button></div></div>
+<div id="rise" class="over" hidden><div class="panel box"><h2 data-t="rise"></h2><p id="risesay"></p><button id="riseon" class="roll plain film"></button><button id="riseno" class="plain" data-t="riseNo"></button></div></div>
 <div id="chest" class="over" hidden><div class="panel box"><img alt=""><h2></h2><div id="loot"></div><button class="main" data-t="take"></button></div></div>
 <div id="rest" class="over" hidden><div class="panel box"><h2 data-t="paused"></h2><div id="have"></div><button id="back" class="main" data-t="keep"></button><div id="notes" class="book"></div><button id="book" class="plain"></button><button id="quit" class="plain" data-t="quit"></button></div></div>
-<div id="end" class="over" hidden><div class="panel box"><h2></h2><p id="why"></p><p id="best"></p><div id="score"></div><p id="next"></p><div class="row"><button class="plain gear"></button><button id="again" class="main"></button><button id="home" class="plain" data-t="home"></button></div></div></div>
+<div id="end" class="over" hidden><div class="panel box"><h2></h2><p id="why"></p><p id="best"></p><div id="score"></div><button id="twice" class="roll plain film" hidden></button><p id="next"></p><div class="row"><button class="plain gear"></button><button id="again" class="main"></button><button id="home" class="plain" data-t="home"></button></div></div></div>
 
 <script src="sim.js"></script>
 <script src="art.js"></script>

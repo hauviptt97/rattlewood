@@ -1,4 +1,5 @@
 // Rattlewood: every picture in the game, painted here pixel by pixel. Small things are typed out as grids, big ones are built from shaded shapes.
+const CPU = { willReadFrequently: true }; // keeps the many small pictures out of the graphics chip: 40 to 55 frames a second on a cheap tablet
 const ART = (() => {
   const TAU = Math.PI * 2;
   const INK = '#1a1522';
@@ -39,7 +40,7 @@ const ART = (() => {
       return q;
     }
     canvas(flip, flat) {
-      const c = mk(this.w, this.h), g = c.getContext('2d'), im = g.createImageData(this.w, this.h);
+      const c = mk(this.w, this.h), g = c.getContext('2d', CPU), im = g.createImageData(this.w, this.h);
       for (let y = 0; y < this.h; y++) for (let x = 0; x < this.w; x++) { let v = this.d[y * this.w + (flip ? this.w - 1 - x : x)]; if (!v) continue; if (flat) v = flat; const i = (y * this.w + x) * 4; im.data[i] = parseInt(v.slice(1, 3), 16); im.data[i + 1] = parseInt(v.slice(3, 5), 16); im.data[i + 2] = parseInt(v.slice(5, 7), 16); im.data[i + 3] = 255; }
       g.putImageData(im, 0, 0); return c;
     }
@@ -56,6 +57,12 @@ const ART = (() => {
     maud: { legs: [4, 7, 'h'], rows: ['...zzzzzz...', '..zzzzzzzz..', '..zaaaaaaz..', '..zaddddda..', '..zad0dd0a..', '..zaddddda..', '..zzaaaaaz..', '.zzzzaazzz..', '.zzzziizzzz.', '.dzzziizzzd.', '..zzzzzzzz..', '.zzzzzzzzzz.', '.yzzzzzzzzy.'] },
     marrow: { legs: [4, 7, 'b'], rows: ['...CCCCCC...', '...CCCCCC...', '...AAAAAA...', '.CCCCCCCCCC.', '..aaaaaaaa..', '..aa00a00a..', '..aa00a00a..', '..baaa0aab..', '...a0a0a0...', '..mmmmmmmm..', '..b.abab.mm.', '..b.aaaa.bm.', '....baba....'] },
     duchess: { legs: [4, 7, 'j'], rows: ['.......i.i.i', '.......iiiii', '........aaa.', '.......aaaaa', '.......aa0aa', '.......aaajjj', '.......aaajj', '.......aaa..', 'aa....aaaa..', '.aaaaaaaaa..', '.aabbbbaaa..', '..aabbbaaa..', '...waaaaw...'] },
+    tamsin: { legs: [4, 7, 'y'], rows: ['.....mm.....', '....wwww....', '...wwwwww...', '..mwxxxxxw..', '..mmdddddd..', '..mmd0dd0d..', '..mmdddddd..', '..mm.dddd...', '..EEEEEEEE..', '.EEEwwwwEEE.', '.dEEwwwwEEd.', '...EEEEEE...', '..FEEEEEEF..'] },
+    jo: { legs: [4, 7, 'z'], rows: ['...rrrrrr...', '..rrrrrrrr..', '.oooooooooo.', '..gddddddg..', '..gd0dd0dg..', '..edddddde..', '...dggggd...', '..aammmmaa..', '.aammiimmaa.', '.daammmmaad.', '...mmmmmm...', '...hhhhhh...'] },
+    ivo: { legs: [4, 7, 'v'], rows: ['...ssssss...', '..ssuuuuss..', '..suuuuuus..', '..sudddddd..', '..sud0dd0d..', '..sudddddd..', '..sswwwwss..', '.uuuwwwwuuu.', '.uuuuwwuuuu.', '.duuuuuuuud.', '..uuuiiuuu..', '..vuuuuuuv..'] },
+    gretel: { legs: [4, 7, 'h'], rows: ['.....ii.....', '...iiiiii...', '..iiiiiiii..', '..yyyyyyyy..', '..yttyytty..', '..iddddddi..', '..id0dd0di..', '..eddddddi..', '..aaffffaa..', '.aaffffffaa.', '.daffiiffad.', '...ffffff...', '...gggggg...'] },
+    moss: { legs: [4, 8, 'p'], rows: ['......pppp..', '.....pppppp.', '.....pp0pp0.', '.....pppppp.', '..ggg.oooo..', '.gffcgoooop.', 'gfccffgooopp', 'gfcffcgooop.', 'gffcffgooop.', '.gfffgpooop.', '..ggg.pppp..'] },
+    nyx: { legs: [4, 7, 'z'], rows: ['..C......C..', '..CC....CC..', '..CCCCCCCC..', '..CCCCCCCC..', '..CddddddC..', '..Cd0dd0dC..', '..CddddddC..', '..CCddddCC..', '..BBCCCCBB..', '.BBBBiiBBBB.', '.dBBBBBBBBd.', '..BBBBBBBB..', '..CBBBBBBC..'] },
   };
   // ---------- monsters ----------
   const MON = {
@@ -80,6 +87,14 @@ const ART = (() => {
     toad: { fly: 1, frames: [['............', '..pp....pp..', '.pi0p..pi0p.', '.pppppppppp.', 'pppppppppppp', 'pq00000000qp', 'pqqmmmmmmqqp', '.paaaaaaaap.', 'qqpaaaaaapqq', 'qqq.pppp.qqq'], ['............', '............', '..pp....pp..', '.pi0p..pi0p.', 'pppppppppppp', 'pppppppppppp', 'pq00000000qp', 'ppaaaaaaaapp', 'qpaaaaaaaapq', 'qqqpppppqqqq']] },
     witch: { legs: [4, 7, 'h'], rows: ['.....CC.....', '....CCC.....', '...CCCCC....', '..iiiiiii...', 'CCCCCCCCCCC.', '..hppppppp..', '..hpp0pp0p..', '..hhppppppp.', '...hpp00p.B.', '..DDDDDDD.f.', '.DDDDDDDDpf.', '.pDDiiDDD.f.', '..DDDDDDD.f.'] },
     gazer: { fly: 1, frames: [['...mmmmmm...', '..mmaaaamm..', '.mmaaaaaamm.', '.maaajjjaam.', 'mmaajj0jjamm', 'mmaaj000jamm', '.maajj0jjam.', '.mmaajjjamm.', '..mmmmmmmm..', '..n.m..m.n..', '.n..n..n..n.'], ['...mmmmmm...', '..mmmmmmmm..', '.mmmmmmmmmm.', '.maaajjjaam.', 'mmaajj0jjamm', 'mmaaj000jamm', '.maajj0jjam.', '.mmmmmmmmmm.', '..mmmmmmmm..', '..m.n..n.m..', '...n.nn.n...']] },
+    raven: { fly: 1, frames: [['..yy........', '..yyy...yyy.', '...yyy.yyiyj', '....yyyyyyjj', 'zyyyyyyyyy..', '.zyyyyyyy...', '...zzyyy....', '....j.j.....'], ['........yyy.', '.......yyiyj', 'zyyyyyyyyyjj', '.zyyyyyyyy..', '...yyyyyyy..', '..yyyyzz....', '..yyy.j.....', '..yy........']] },
+    golem: { legs: [5, 9, 'y'], rows: ['.....wwwwww.....', '....wwwwwwxx....', '....wEExxEEx....', '....xxxxxxxx....', '..wwwwxxxxxxyy..', '.wwwwwxxxxxxyyy.', 'wwwxxxxxxxxxxyyy', 'wwx.xxxEExxx.xyy', 'wwx.xxxEExxy.xyy', 'xxx.xxxxxxyy.yyy', 'xxx..xxxxyy..yyy', '.....yyyyyy.....'] },
+    jelly: { fly: 1, frames: [['...AAAAAA...', '..AAaaAAAA..', '.AAaAAAAAAB.', '.AAA0AA0AAB.', '.AAAAAAAABB.', '.BAAAAAABBB.', '..B.A..B.A..', '..A.B..A.B..', '.A..A.B..A..', '....B.A.....'], ['............', '...AAAAAA...', '.AAAaaAAAAB.', 'AAAaAAAAAAAB', 'AAAA0AA0AABB', 'BAAAAAAAABBB', '.B.A.B.A.B..', '..A.B..A.B..', '..B..A..B...', '............']] },
+    moth: { fly: 1, frames: [['bb........bb', 'bbbb.00.bbbb', 'bjbbbccbbbjb', 'bjbbbccbbbjb', '.bbbbccbbbb.', '..bb.cc.bb..', '.....cc.....'], ['.....00.....', '..bb.cc.bb..', '..bbbccbbb..', '..bjbccbjb..', '..bbbccbbb..', '...bbccbb...', '.....cc.....']] },
+    boar: { fly: 1, frames: [['...g.gg......', '.gggggggggg..', 'gfffffffffgg.', 'fffffffffff0f', 'gffffffffffee', 'gfffffffffeea', '.gffffffff.a.', '..gg.gg.gg...', '..g...g..g...'], ['.............', '...g.gg......', '.gggggggggg..', 'gfffffffffgg.', 'fffffffffff0f', 'gffffffffffee', 'gfffffffffeea', '..gg.gg.gg.a.', '.g..g..g..g..']] },
+    puppet: { legs: [4, 7, 'b'], rows: ['...mmmmmm...', '...mmmmmm...', '..bbbbbbbb..', '..bb0bb0bb..', '..bbbeebbb..', '..cb0000bc..', '...bbbbbb...', '..uuuiiuuu..', '.b.uuuuuu.b.', 'b..uuuuuu..b', '...uuuuuu...'] },
+    seer: { legs: [4, 7, 'h'], rows: ['....FFFF....', '...FFFFFF...', '..FFFFFFFF..', '..FF0000FF..', '..F00ii00F..', '..FF0000FF..', '..FFFFFFFF..', '.FFFFFFFFFi.', '.FFFFiiFFFf.', '.pFFFFFFFpf.', '..FFFFFFF.f.', '..FFFFFFF.f.'] },
+    mole: { fly: 1, frames: [['...ffffff...', '..ffffffff..', '.fff0ff0fff.', '.ffffAAffff.', '.fffaaaafff.', 'aafffffffaa.', 'aaffffffffaa', '.gfffffffgg.', 'gggggggggggg'], ['............', '...ffffff...', '..ffffffff..', '.fff0ff0fff.', '.ffffAAffff.', 'aafaaaafffaa', 'aaffffffffaa', '.gfffffffgg.', 'gggggggggggg']] },
   };
   function limbs(rows, legs, frame) { // two short legs; whichever foot is up is one pixel higher and one pixel forward
     const w = Math.max(...rows.map(r => r.length)), p = new Pix(w + 2, rows.length + 5), bob = frame === 0 ? 1 : 0, [a, b, c] = legs, y = 1 + rows.length + bob;
@@ -177,6 +192,44 @@ const ART = (() => {
     },
   };
 
+  Object.assign(BOSSES, {
+    tick(f) { // a grandfather clock that has had enough of waiting
+      const p = new Pix(50, 56), b = f === 1 ? 1 : 0, up = f === 2;
+      p.rect(15, 45 - b, 6, 8, 'y').rect(29, 45 - (f === 0 ? 1 : 0), 6, 8, 'y').rect(13, 52, 10, 3, 'z').rect(28, 52, 10, 3, 'z');
+      p.rect(13, 15 + b, 24, 32, 'f').rect(13, 15 + b, 3, 32, 'e').rect(34, 15 + b, 3, 32, 'g').rect(18, 31 + b, 14, 13, 'h').rect(12, 45 + b, 26, 2, 'g');
+      const w = up ? 0 : f === 1 ? 4 : -4; p.line(25, 31 + b, 25 + w, 39 + b, 1, 'j').el(25 + w, 40 + b, 2.6, 2.6, 'iij');
+      p.poly([[9, 15 + b], [41, 15 + b], [25, 3 + b]], 'g').rect(9, 14 + b, 32, 2, 'f').el(25, 5 + b, 3, 3, 'iij');
+      p.el(25, 21 + b, 9.5, 8.5, ['a', 'a', 'b']).rect(19, 17 + b, 4, 5, 0).rect(28, 17 + b, 4, 5, 0).rect(21, 19 + b, 2, 2, 'l').rect(30, 19 + b, 2, 2, 'l').line(18, 15 + b, 23, 17 + b, 1, 'h').line(33, 15 + b, 28, 17 + b, 1, 'h');
+      if (up) p.rect(20, 24 + b, 11, 4, 0).rect(21, 24 + b, 2, 1, 'a').rect(25, 24 + b, 2, 1, 'a').rect(28, 24 + b, 2, 1, 'a'); else p.rect(21, 25 + b, 9, 2, 0).set(23, 25 + b, 'a').set(27, 25 + b, 'a');
+      if (up) p.line(12, 26, 5, 11, 4, 'y').line(38, 26, 45, 11, 4, 'y').el(5, 9, 4, 4, 'wxy').el(45, 9, 4, 4, 'wxy'); else p.line(12, 26 + b, 5, 36 + b, 4, 'y').line(38, 26 + b, 45, 34 - b, 4, 'y').el(5, 38 + b, 4, 4, 'wxy').el(45, 36 - b, 4, 4, 'wxy');
+      return p.outline();
+    },
+    kraken(f) { // more arms than it needs
+      const p = new Pix(66, 54), b = f === 1 ? 1 : 0, up = f === 2;
+      for (let i = 0; i < 6; i++) { const q = i < 3 ? -1 : 1, j = i % 3, x = 33 + q * (5 + j * 5), kx = 33 + q * (13 + j * 7), ky = up ? 25 - j * 2 : 46 - j * 4 + (i % 2 ? b * 2 : -b), ex = 33 + q * (15 + j * 8 - (up ? 2 : 0)), ey = up ? 5 + j * 6 : 38 - j * 6 + (i % 2 ? 0 : b * 2); p.line(x, 36, kx, ky, 5, 'C').line(kx, ky, ex, ey, 3, 'B').el(ex, ey, 2, 2, 'A'); }
+      p.el(33, 19 + b, 15, 17, ['A', 'B', 'C']).el(33, 34 + b, 14, 8, ['B', 'C', 'D']).el(25, 9 + b, 3, 2, 'a').el(41, 15 + b, 2, 1.6, 'A').el(37, 6 + b, 1.6, 1.4, 'A');
+      p.el(26, 25 + b, 5, 5, 'i').el(41, 25 + b, 5, 5, 'i').rect(26, 23 + b, 3, 6, 0).rect(41, 23 + b, 3, 6, 0).line(20, 20 + b, 30, 22 + b, 2, 'C').line(47, 20 + b, 37, 22 + b, 2, 'C').el(33.5, 36 + b, 5, up ? 4.5 : 2, 0).rect(31, 34 + b - (up ? 2 : 0), 2, 2, 'a').rect(35, 34 + b - (up ? 2 : 0), 2, 2, 'a');
+      return p.outline();
+    },
+    crow(f) { // she keeps every crown she finds
+      const p = new Pix(68, 52), up = f === 2, w = up ? -9 : f === 1 ? 7 : 0;
+      for (const q of [-1, 1]) { const X = v => 34 + q * v; p.poly([[X(6), 20], [X(20), 13 + w * .6], [X(32), 12 + w], [X(29), 22 + w], [X(26), 21 + w], [X(23), 31 + w * .6], [X(19), 29 + w * .5], [X(14), 38], [X(6), 36]], 'z').poly([[X(6), 20], [X(20), 13 + w * .6], [X(31), 12 + w], [X(20), 21 + w * .6], [X(8), 29]], 'y'); }
+      p.line(30, 40, 28, 48, 2, 'j').line(38, 40, 40, 48, 2, 'j').rect(25, 48, 6, 2, 'j').rect(38, 48, 6, 2, 'j').poly([[28, 38], [40, 38], [34, 50]], 'z');
+      p.el(34, 30, 10, 12, ['x', 'y', 'z']).el(34, 16, 9.5, 9, ['x', 'y', 'z']);
+      p.poly([[29, 18], [40, 18], [35, up ? 30 : 27]], 'j').poly([[29, 18], [34, 18], [35, 26]], 'i').rect(26, 13, 5, 4, 'l').rect(37, 13, 5, 4, 'l').rect(28, 14, 2, 2, 0).rect(39, 14, 2, 2, 0).line(25, 11, 31, 13, 1, 'z').line(43, 11, 37, 13, 1, 'z'); if (up) p.poly([[31, 19], [38, 19], [35, 24]], 'n');
+      p.rect(26, 6, 17, 3, 'i').rect(26, 8, 17, 1, 'j'); for (const x of [27, 34, 41]) p.poly([[x - 2, 6], [x + 2.5, 6], [x, 0]], 'i'); p.rect(34, 6, 2, 2, 'm');
+      return p.outline();
+    },
+    moon(f) { // it came down to see who was making all the noise
+      const p = new Pix(60, 58), b = f === 1 ? 1 : 0, up = f === 2;
+      p.el(30, 30 + b, 23, 23, ['a', 'b', 'c']).el(19, 14 + b, 4, 3, 'c').el(43, 19 + b, 3.5, 3, 'c').el(15, 38 + b, 3, 3.5, 'c').el(39, 47 + b, 4, 2.5, 'g').el(29, 12 + b, 2, 1.5, 'c');
+      p.el(21, 28 + b, 5.5, 6, 0).el(38, 28 + b, 5.5, 6, 0).el(22, 29 + b, 2.6, up ? 3.4 : 2.4, 'l').el(38, 29 + b, 2.6, up ? 3.4 : 2.4, 'l').set(22, 28 + b, 'i').set(38, 28 + b, 'i').line(14, 20 + b, 26, 25 + b, 3, 'c').line(46, 20 + b, 33, 25 + b, 3, 'c');
+      p.poly([[27, 34 + b], [33, 34 + b], [30, 39 + b]], 'c'); if (up) p.el(30, 45 + b, 9, 6, 0).rect(23, 41 + b, 3, 3, 'a').rect(29, 40 + b, 3, 3, 'a').rect(35, 41 + b, 3, 3, 'a'); else p.line(20, 43 + b, 40, 43 + b, 3, 0).rect(23, 42 + b, 3, 2, 'a').rect(29, 42 + b, 3, 2, 'a').rect(35, 42 + b, 3, 2, 'a');
+      for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + (f === 0 ? 0 : f === 1 ? .35 : .7), x = 30 + Math.cos(a) * 27, y = 29 + Math.sin(a) * 26; p.rect(x - 1, y, 3, 1, 'i').rect(x, y - 1, 1, 3, 'i'); }
+      return p.outline();
+    },
+  });
+
   // ---------- things on the ground ----------
   const THING = {
     grave: ['..xxxxx..', '.xwwwwxx.', 'xwwwwwwxx', 'xwyyyywxx', 'xwwwwwwxx', 'xwyyywwxx', 'xwwwwwwxy', 'xwwwwwxxy', 'qwwwwwxyq', 'qqqwwqqqq'],
@@ -203,8 +256,14 @@ const ART = (() => {
     hay: ['..iiiiiiiii..', '.ijiijiijiij.', 'ijijijijijijj', 'iijiijiijiijj', 'jijijijijijjj', 'ggggggggggggg', 'iijiijiijiijj', 'jijijijijijjj', '.jjjjjjjjjjj.'],
     coral: ['.A....A.....', '.AA..AA..A..', '..A..A..AA..', 'A.AA.A.AA...', 'AA.A.AAA..A.', '.AAAAAA..AA.', '...BAABAAA..', '....BAAB....', '....BBAB....', '...BBBBBB...'],
     gem1: ['..E..', '.sEE.', 'sEEEF', '.EFF.', '..F..'], gem2: ['...u...', '..stu..', '.sttuu.', 'sttuuuv', '.tuuvv.', '..uvv..', '...v...'], gem3: ['...l...', '..Ajl..', '.Ajllm.', 'Ajlllmm', '.jllmm.', '..lmm..', '...m...'],
+    tower: ['...yy...', '..ywwy..', '..yyyy..', '.yyyyyy.', '..ffff..', '.ff..ff.', 'gg....gg'], ftower: ['...uu...', '..uWWu..', '..uttu..', '.uuuuuu.', '..ssss..', '.ss..ss.', 'tt....tt'],
   };
   const tree = {
+    lamppost: p => { p.rect(15, 14, 2, 23, 'z').rect(15, 14, 1, 23, 'y').rect(12, 36, 8, 2, 'z').rect(11, 5, 10, 9, 'z').rect(12, 6, 8, 7, 'j').rect(13, 7, 6, 5, 'i').rect(14, 8, 3, 3, 'W').poly([[10, 5], [22, 5], [16, 0]], 'z'); },
+    gear: p => { const c = [16, 27]; for (let i = 0; i < 8; i++) { const a = i * TAU / 8 + .2; p.line(c[0], c[1], c[0] + Math.cos(a) * 12, c[1] + Math.sin(a) * 10, 4, 'x'); } p.el(16, 27, 10, 8.5, 'wxy').el(16, 27, 5, 4, 'y').el(16, 27, 3, 2.4, 'z').rect(6, 36, 21, 2, 'y'); },
+    kelp: p => { for (const [x, h, q] of [[9, 24, 1], [15, 31, -1], [22, 27, 1]]) for (let i = 0; i < h; i++) { const o = Math.sin(i * .38) * 2 * q; p.rect(x + o, 38 - i, 2, 1, i % 7 < 4 ? 'q' : 'p'); if (i % 6 === 3) p.rect(x + o + (i % 12 === 3 ? 2 : -3), 38 - i, 3, 2, 'o'); } },
+    anchor: p => { p.line(16, 12, 16, 35, 3, 'y').rect(10, 14, 13, 3, 'y').el(16, 9, 4, 4, 'xyy').el(16, 9, 1.6, 1.6, 0).line(16, 36, 6, 29, 3, 'y').line(16, 36, 26, 29, 3, 'y').poly([[3, 31], [9, 30], [5, 24]], 'x').poly([[23, 30], [29, 31], [27, 24]], 'y').line(15, 13, 15, 34, 1, 'w').line(21, 9, 28, 14, 1, 'f').line(28, 14, 25, 22, 1, 'f'); },
+    statue: p => { p.rect(8, 33, 16, 5, 'x').rect(8, 33, 16, 1, 'w').rect(8, 37, 16, 1, 'y').poly([[11, 14], [21, 14], [23, 33], [9, 33]], 'x').poly([[11, 14], [14, 14], [12, 33], [9, 33]], 'w').poly([[19, 14], [21, 14], [23, 33], [20, 33]], 'y').el(16, 9, 5.5, 6, 'wxy').rect(13, 8, 6, 5, 'z').rect(14, 9, 1, 1, 'E').rect(17, 9, 1, 1, 'E').rect(13, 19, 6, 3, 'w').rect(15, 17, 2, 9, 'y'); },
     bigshroom: p => { p.rect(13, 22, 7, 16, 'a').rect(18, 22, 2, 16, 'b').rect(12, 36, 9, 2, 'b').el(16, 17, 13, 10, 'lmn').rect(2, 21, 29, 7, null).poly([[4, 21], [28, 21], [24, 25], [8, 25]], 'b').el(11, 13, 3, 2, 'a').el(20, 11, 2.5, 2, 'a').el(24, 17, 2, 1.6, 'a').el(8, 18, 1.8, 1.4, 'a'); },
     bamboo: p => { for (const [x, y, h] of [[8, 8, 30], [15, 3, 35], [22, 11, 27]]) { p.rect(x, y, 3, h, 'p').rect(x + 2, y, 1, h, 'q'); for (let k = y + 5; k < y + h; k += 7) p.rect(x, k, 3, 1, 'r'); } for (const [x, y] of [[3, 12], [18, 7], [25, 16], [11, 20], [4, 25]]) p.poly([[x, y], [x + 6, y - 2], [x + 5, y + 2]], 'o'); },
     deadtree: p => { p.poly([[13, 20], [18, 20], [20, 37], [11, 37]], 'g').line(13, 20, 12, 36, 1, 'f').line(15, 22, 15, 9, 3, 'g').line(15, 15, 6, 7, 2, 'g').line(8, 9, 4, 11, 1, 'g').line(15, 12, 24, 4, 2, 'g').line(21, 7, 27, 9, 1, 'g').line(15, 9, 12, 2, 2, 'g').line(17, 19, 25, 15, 2, 'g'); },
@@ -243,6 +302,12 @@ const ART = (() => {
     greed: ['.....ff.......', '....ffff......', '.....gg.......', '....ffff......', '...ffffff.....', '..fffiifff....', '.fffijjifff...', '.fffijjifff.i.', '.ffffiiffffijj', '..fffffffff.jj', '...ggggggg....'],
     reroll: ['...EEEEE......', '..EE...EE..E..', '.EE.....EEEE..', '.E.......EEE..', '........EEEE..', '..............', '.EEEE.........', '.EEE.......E..', '.EEEE.....EE..', '.E..EE...EE...', '.....EEEEE....'],
     revive: ['.....iiii.....', '....i....i....', '.....iiii.....', '......aa......', '.ss..aaaa..ss.', 'ssss.aaaa.ssss', 'sssssaaaasssss', '.ssssaaaassss.', '..tssaaaasst..', '.....aaaa.....', '....aaaaaa....'],
+    spear: ['...........ww.', '..........wwW.', '.........wwWw.', '........xwww..', '.......mxx....', '......fmm.....', '.....fg.m.....', '....fg........', '...fg.........', '..fg..........', '.fg...........', 'fg............'],
+    dice: ['...aaaaaaaa...', '..aaaaaaaaab..', '..a00aaa00ab..', '..a00aaa00ab..', '..aaaaaaaaab..', '..aaaammaaab..', '..aaaammaaab..', '..aaaaaaaaab..', '..a00aaa00ab..', '..a00aaa00ab..', '..aaaaaaaaab..', '...bbbbbbbb...'],
+    snow: ['....ssssss....', '..sstttttss...', '.sttttWttttss.', '.sttWtttttWts.', '.stttrrttttts.', '.sttrrrrtWtts.', '.sWrrrrrrttts.', '.stttggtttts..', '..WWWWWWWWWW..', '...ffffffff...', '..gffffffffg..', '..gggggggggg..'],
+    turret: ['..........yy..', '.......yyyww..', '.....yyyyyww..', '...yyyyyyyyy..', '..yywwyyyyy...', '..yywyyyy.....', '..yyyyyy......', '...fggf.......', '..ffggff......', '.gff..ffg.....', '.gg....gg.....'],
+    thorn: ['....pp.p......', '..qqpppqqp....', '.pq.....qqp...', 'pqq......qq.p.', '.q........qpp.', 'pq...ll...qq..', '.q..lAAl..q...', 'pqp..ll...qp..', '.qq......qq...', '..qqp..qqqp...', '.p.qqqqqp.....', '....p..p......'],
+    cat: ['.y......y.....', '.yy....yy.....', '.yyyyyyyy.....', '.yyyyyyyy.....', '.yo0yy0oy...y.', '.yyyyyyyy..yy.', '.yyyAAyyy...y.', '..yyyyyy...yy.', '..yyyyyyyyyy..', '.yyyyyyyyyyy..', '.yyyyyyyyyy...', '.wwy.wwyyww...'],
     speed: null, magnet: null, feast: null, purse: null, crit: null,
   };
   ICON.luck = THING.star; ICON.extra = ['......ww......', '......www.....', 'ffffffwwww....', '......www.....', '......ww......', '..........ii..', '......ww..ii..', '......wwwiiii.', 'ffffffwwwiiii.', '......www.ii..', '......ww..ii..'];
@@ -255,7 +320,8 @@ const ART = (() => {
     bee: ['..ss.', '.ss..', 'i0i0i', 'i0i0i'], sickle: null,
     flame: ['..i..', '.ii..', '.iji.', 'jjijj', 'jljlj', '.lll.'], flame2: ['...i.', '..ii.', '.iij.', '.jijj', 'jjjlj', '.lll.'],
     soul: ['..E..', '.EsE.', 'EsWsE', '.EsE.', '..E..'], seed: ['.jj.', 'jiij', 'ljjl', '.ll.'], venom: ['.oo.', 'oWop', 'oopp', '.pp.'], leaf: ['..jj.', '.jllj', 'jllj.', 'jjl..'], snow: ['.WWW.', 'WWWWs', 'WWWss', 'WWsst', '.sst.'], ember: ['.ll.', 'ljjl', 'ljil', '.ll.'], ice: ['..s..', '.sWt.', 'sWWtt', '.ttt.', '..t..'], rock: ['.ww.', 'wWwx', 'wwxx', '.xx.'], hex: ['..B..', '.BAB.', 'BAWAB', '.BAB.', '..B..'], tear: ['.jj.', 'jWij', 'jiij', '.jj.'],
-    hammer: ['.xxxxxx.', 'xwwwwwxy', 'xwwwxxyy', 'xxxxxyyy', '..gf....', '..gf....', '..gf....'], bottle: ['..aa..', '..ww..', '.wjjw.', 'wjjjjw', 'wjlljw', '.wwww.'],
+    hammer: ['.xxxxxx.', 'xwwwwwxy', 'xwwwxxyy', 'xxxxxyyy', '..gf....', '..gf....', '..gf....'], shell: ['.yy.', 'ywyy', 'yyyz', '.zz.'], barrel: ['yyyyxw', 'xwwwwW', 'yyyyxw'], dice: ['aaaaaa', 'a0aa0a', 'aaaaaa', 'a0aa0a', 'bbbbbb'], rune: ['.EE.', 'EiiE', 'EiiE', '.EE.'], cog: ['.w.w.', 'wwwww', '.w0w.', 'wwwww', '.w.w.'], ink: ['.CC.', 'CBCC', 'CCCD', '.DD.'], plume: ['..yy.', '.yxy.', 'yxy..', 'yy...'], spark: ['..i..', '.iWi.', 'iWWWi', '.iWi.', '..i..'],
+    bottle: ['..aa..', '..ww..', '.wjjw.', 'wjjjjw', 'wjlljw', '.wwww.'],
   };
 
   // The same picture in another coat of paint: { from: to } in palette letters.
@@ -264,9 +330,10 @@ const ART = (() => {
     mort2: ['mort', { o: 's', p: 't', q: 'u', u: 'q', v: 'r', f: 'y', j: 'x', g: 'z' }], choir2: ['choir', { m: 'v', n: 'D', i: 's', a: 's', b: 't', l: 'i' }], nan2: ['nan', { E: 'l', F: 'm', B: 'y', A: 'x', C: 'z' }],
     rind2: ['rind', { j: 'p', l: 'q', i: 'o', f: 'r', n: 'h' }], weaver2: ['weaver', { B: 's', C: 't', D: 'u', A: 'W', h: 'v', g: 'v' }], oak2: ['oak', { j: 'A', l: 'B', i: 'a', m: 'C', f: 'x', g: 'y', h: 'z' }],
     grumble2: ['grumble', { W: 'i', s: 'j', t: 'l', u: 'h', v: 'n' }], warden2: ['warden', { x: 'b', y: 'c', z: 'g', w: 'a', n: 'F', h: 'r' }], king2: ['king', { s: 'A', t: 'B', u: 'C', v: 'D', D: 'h' }],
+    tick2: ['tick', { f: 'x', e: 'w', g: 'y', h: 'n', a: 't', b: 'u', y: 'm', z: 'n' }], kraken2: ['kraken', { A: 's', B: 't', C: 'u', D: 'v', i: 'l' }], crow2: ['crow', { x: 'W', y: 'w', z: 'x', i: 'A', j: 'l', l: 'u' }],
     heart: ['oak', { j: 'E', l: 'F', i: 's', m: 'v', f: 'y', g: 'z', h: '0' }],
   };
-  const EVO = { shovel: { w: 'i', x: 'j', y: 'l', f: 'm', g: 'n' }, crossbow: { f: 'm', g: 'n', w: 'i' }, bees: { i: 'l', s: 'A' }, fire: { i: 's', j: 't', l: 'u' }, hammer: { w: 'i', x: 'j', y: 'l', f: 'm', g: 'n' }, bell: { i: 's', j: 't', l: 'u', f: 'v' }, honk: { a: 'i', w: 'j', i: 'l' }, storm: { u: 'C', w: 'B', f: 'y', g: 'z' }, sickle: { w: 'i', x: 'j', f: 'C', g: 'D' } };
+  const EVO = { shovel: { w: 'i', x: 'j', y: 'l', f: 'm', g: 'n' }, crossbow: { f: 'm', g: 'n', w: 'i' }, bees: { i: 'l', s: 'A' }, fire: { i: 's', j: 't', l: 'u' }, hammer: { w: 'i', x: 'j', y: 'l', f: 'm', g: 'n' }, bell: { i: 's', j: 't', l: 'u', f: 'v' }, honk: { a: 'i', w: 'j', i: 'l' }, storm: { u: 'C', w: 'B', f: 'y', g: 'z' }, sickle: { w: 'i', x: 'j', f: 'C', g: 'D' }, spear: { w: 'i', W: 'a', x: 'j', m: 'l', f: 'm', g: 'n' }, dice: { a: 'i', b: 'j', m: 'l' }, snow: { s: 'A', t: 'B', r: 'C', f: 'y', g: 'z' }, turret: { y: 'l', w: 'i', f: 'y', g: 'z' }, thorn: { p: 'l', q: 'm', l: 'i', A: 'a' }, cat: { y: 'C', w: 'B', o: 'i' } };
   const SKULLS = ['....aaaaaa....', '...aaaaaaaa...', '..aaaaaaaaaa..', '..aa00aa00aa..', '..aa0laa0laa..', '..aaaaaaaaaa..', '..baaa00aaab..', '...aaaaaaaa...', '...a0a0a0a0...', '....bababa....', '.i....i.....i.', '..j..ij...ij..'];
 
   // The second tier: two weapons in one picture.
@@ -276,7 +343,11 @@ const ART = (() => {
     hive: ['......i...i...', '...i.ii..ii...', '...iijii.iji..', '..iijljjijli..', '..jllllllllj..', '.jjiiiiiiiijj.', '.lffffffffffl.', '.liiiiiiiiiil.', '.lfff0000fffl.', '.liii0000iiil.', '..lff0000ffl..', '..liiiiiiiil..', '...llffffll...'],
     moon: ['....WWWWW.....', '..WWWWss......', '.WWWss........', '.WWs...xxxxx..', 'WWs...xwwwwxy.', 'WWs...xxxxxyy.', 'WWs.....gf....', 'WWs.....gf....', 'WWWs....gf....', '.WWs....gf..W.', '.WWWss..gfWWW.', '..WWWWWWWWWW..', '....WWWWWW....'],
     doom: ['.l....ii....l.', 'l....i..i....l', 'l..l.iiii.l..l', 'l.l.iWiijj.l.l', 'l.l.iWiijj.l.l', 'l.l.iWiijj.l.l', 'l.l.iWiijj.l.l', 'l..iiWiijjj..l', 'l..iiiiijjj..l', '.liiiiiijjjjl.', '..jjjjjjjjjj..', '......mm......', '.....mmmm.....', '......mm......'],
+    fate: ['......WW......', '..i..iWWi..i..', '...i.iwwi.i...', '....iiwwii....', '.ii.aaaaaa.ii.', 'WWwiaammaaiwWW', 'WWwiaammaaiwWW', '.ii.aaaaaa.ii.', '....iiwwii....', '...i.iwwi.i...', '..i..iWWi..i..', '......WW......'],
+    fort: ['...s......s...', '..sWs....yyyy.', '...s...yyyyWW.', '.....yyyyyyWW.', '...uuuuuuyyy..', '..uttttttuu...', '..utWttttuu...', '..uttttttuu.s.', '..uuuuuuuu.sWs', '...fggggf...s.', '..ff....ff....', '.gg......gg...'],
+    wild: ['..p.qqqqqq.p..', '.qqq......qqq.', 'pq..C....C..qp', 'q...CC..CC...q', 'qp..CCCCCC..pq', 'q...CiCCiC...q', 'qp..CCCCCC..pq', 'q....CAAC....q', 'pq..CCCCCC..qp', '.qqqCCCCCCqqq.', '..p.qqqqqq.p..'],
   };
+  const CATS = [['y.......y.y', 'y......yyyy', '.yyyyyyyoyo', '..yyyyyyyyy', '..yyyyyyy..', '.y.y..y.y..', 'y...y.y..y.'], ['........y.y', 'yy.....yyyy', '..yyyyyyoyo', '..yyyyyyyyy', '..yyyyyyy..', '...yy.yy...', '...y...y...']];
   ICON.slot = ['....aaaaaaaa..', '....abbbbbba..', '.uuuuuuuub.a..', '.ussssssua.a..', '.usssissua.a..', '.usssissua.a..', '.usiiiiiua.a..', '.usssissua.a..', '.usssissua.a..', '.ussssssuaaa..', '.uuuuuuuu.....'];
 
   // ---------- build everything once ----------
@@ -299,16 +370,17 @@ const ART = (() => {
     for (const k in THING) add(k, [fromRows(THING[k])]);
     for (const k in tree) { const p = new Pix(32, 40); tree[k](p); add(k, [p]); raw[k] = p; }
     add('pinktree', [recolour(raw.redtree, { j: 's', l: 'A', m: 'B', i: 'W' })]); add('darktree', [recolour(raw.deadtree, { g: 'z', f: 'y' })]);
+    add('s_cat', CATS.map(r => fromRows(r))); add('s_wcat', CATS.map(r => recolour(fromRows(r), { y: 'C', o: 'i' })));
     S.it_magnet = S.magnet; S.it_pot = S.pot; // the shop has pictures of the same name
     add('star', [fromRows(THING.star), recolour(fromRows(THING.star), { i: 'A', j: 'B' }), recolour(fromRows(THING.star), { i: 's', j: 't' })]);
     for (const k in SHOT) if (SHOT[k]) add('s_' + k, [fromRows(SHOT[k])]);
-    for (const [n, k, m] of [['gskull', 'skull', { a: 'i', b: 'j' }], ['tbolt', 'ballista', { l: 'i', g: 's', f: 't', w: 'W' }], ['fbee', 'bee', { i: 'l', s: 'i' }]]) add('s_' + n, [recolour(fromRows(SHOT[k]), m)]); // shots of the second tier
+    for (const [n, k, m] of [['gskull', 'skull', { a: 'i', b: 'j' }], ['tbolt', 'ballista', { l: 'i', g: 's', f: 't', w: 'W' }], ['fbee', 'bee', { i: 'l', s: 'i' }], ['gdice', 'dice', { a: 'i', b: 'j' }], ['ishell', 'shell', { y: 't', w: 'W', z: 'u' }]]) add('s_' + n, [recolour(fromRows(SHOT[k]), m)]); // shots of the second tier
   }
   // Pixel-true rotation: 24 fixed angles, nearest pixel, drawn once and kept.
   const spun = new Map();
   function spin(name, a, scale = 1) {
     const i = ((Math.round(a / TAU * 24) % 24) + 24) % 24, k = name + i + '_' + scale; let c = spun.get(k); if (c) return c;
-    const s = S[name] ? S[name].f[0] : sickle(name), n = Math.ceil(Math.hypot(s.width, s.height) * scale) + 2; c = mk(n, n); const g = c.getContext('2d'), src = s.getContext('2d').getImageData(0, 0, s.width, s.height), out = g.createImageData(n, n), co = Math.cos(-i / 24 * TAU), si = Math.sin(-i / 24 * TAU);
+    const s = S[name] ? S[name].f[0] : sickle(name), n = Math.ceil(Math.hypot(s.width, s.height) * scale) + 2; c = mk(n, n); const g = c.getContext('2d', CPU), src = s.getContext('2d', CPU).getImageData(0, 0, s.width, s.height), out = g.createImageData(n, n), co = Math.cos(-i / 24 * TAU), si = Math.sin(-i / 24 * TAU);
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const dx = (x - n / 2 + .5) / scale, dy = (y - n / 2 + .5) / scale, u = Math.floor(dx * co - dy * si + s.width / 2), v = Math.floor(dx * si + dy * co + s.height / 2); if (u < 0 || v < 0 || u >= s.width || v >= s.height) continue; const p = (v * s.width + u) * 4, q = (y * n + x) * 4; for (let z = 0; z < 4; z++) out.data[q + z] = src.data[p + z]; }
     g.putImageData(out, 0, 0); spun.set(k, c); return c;
   }
@@ -348,14 +420,34 @@ const ART = (() => {
     { base: '#5a2c38', lite: '#663440', dark: '#4d2632', blade: '#8a4450', speck: ['#b0303f', '#e0603a', '#cde56a'], edge: '#16080e', air: ['leaf', '#b0303f', '#e0603a'] },
     { base: '#858898', lite: '#9294a4', dark: '#777a8a', blade: '#a5a8b5', speck: ['#c5c8d2', '#666978', '#f6eedb'], edge: '#08080f', air: ['fly', '#ffffff'] },
     { base: '#24303a', lite: '#2b3944', dark: '#1e2831', blade: '#3f6b5c', speck: ['#5fc8aa', '#b0303f', '#cfba92'], edge: '#05080c', air: ['ember', '#5fc8aa', '#b863bb'] },
+    { base: '#4a4356', lite: '#544d61', dark: '#403a4b', blade: '#6f6480', speck: ['#fbdc6a', '#8d745a', '#cfba92'], edge: '#0c0a14', air: ['fly', '#fbdc6a'] },
+    { base: '#6d5a44', lite: '#79664e', dark: '#604f3c', blade: '#93795a', speck: ['#bcc4d0', '#f2a33f', '#4b3f33'], edge: '#17110c', air: ['dust', '#cfba92'] },
+    { base: '#2d6a72', lite: '#35777f', dark: '#265c65', blade: '#4c9a94', speck: ['#5fc8aa', '#efa9c6', '#def3f4'], edge: '#06202a', air: ['snow', '#8dcbe8'] },
+    { base: '#6e737f', lite: '#7a7f8b', dark: '#616672', blade: '#8f9666', speck: ['#33344e', '#a5adb8', '#8f9666'], edge: '#10131c', air: ['leaf', '#33344e', '#525770'] },
+    { base: '#c4b48f', lite: '#d0c19d', dark: '#b4a480', blade: '#978761', speck: ['#f6eedb', '#8d745a', '#e0603a'], edge: '#251c14', air: ['leaf', '#f6eedb', '#ffffff'] },
+    { base: '#b9b6c4', lite: '#c6c4d0', dark: '#a9a6b6', blade: '#d9d8e2', speck: ['#ffffff', '#8dcbe8', '#8b889b'], edge: '#1c1c30', air: ['dust', '#ffffff'] },
+    { base: '#34505c', lite: '#3c5b68', dark: '#2d4651', blade: '#6b8a74', speck: ['#cfba92', '#f6eedb', '#5fc8aa'], edge: '#081319', air: ['snow', '#5fc8aa'] },
+    { base: '#7b7a3e', lite: '#878648', dark: '#6c6b36', blade: '#a5a352', speck: ['#fbdc6a', '#55542c', '#c9c56e'], edge: '#141309', air: ['rain', '#c9c56e'] },
+    { base: '#8a5f7c', lite: '#966a88', dark: '#7b546f', blade: '#b0809e', speck: ['#fbdc6a', '#5fc8aa', '#e0603a', '#8dcbe8'], edge: '#1d0f1c', air: ['fly', '#fbdc6a'] },
+    { base: '#1f2740', lite: '#262f4b', dark: '#192036', blade: '#3d4c78', speck: ['#8dcbe8', '#525770', '#b863bb'], edge: '#03040c', air: ['fly', '#8dcbe8'] },
+    { base: '#8fb4d8', lite: '#a3c4e2', dark: '#7ea4ca', blade: '#c4dcef', speck: ['#ffffff', '#f8d0e0', '#def3f4'], edge: '#1f3357', air: ['leaf', '#ffffff', '#f8d0e0'] },
+    { base: '#7a4a35', lite: '#87543d', dark: '#6b402e', blade: '#a5653f', speck: ['#4a86c8', '#cf8f62', '#3d2a26'], edge: '#160c0a', air: ['rain', '#8d9db0'] },
+    { base: '#273a55', lite: '#2f4462', dark: '#203149', blade: '#4a86c8', speck: ['#8dcbe8', '#4a86c8', '#131c2c'], edge: '#060b16', air: ['ember', '#8dcbe8', '#4a86c8'] },
+    { base: '#77704f', lite: '#837c5a', dark: '#696245', blade: '#9c9468', speck: ['#f6eedb', '#cfba92', '#b0303f'], edge: '#14120a', air: ['leaf', '#cfba92', '#f6eedb'] },
+    { base: '#5b7f9e', lite: '#678cab', dark: '#50728f', blade: '#8dcbe8', speck: ['#def3f4', '#efa9c6', '#ffffff'], edge: '#0d1b2c', air: ['fly', '#ffffff'] },
+    { base: '#4e4a4e', lite: '#595559', dark: '#444044', blade: '#7d4b43', speck: ['#e0603a', '#2a272a', '#9a949a'], edge: '#0d0a0c', air: ['snow', '#9a949a'] },
+    { base: '#46407a', lite: '#514b88', dark: '#3c366b', blade: '#7a6fc0', speck: ['#fbdc6a', '#ffffff', '#8dcbe8'], edge: '#0b0820', air: ['fly', '#fbdc6a'] },
+    { base: '#b46a72', lite: '#c07780', dark: '#a35d66', blade: '#dba0a4', speck: ['#ffffff', '#6c1f3a', '#f6d3d5'], edge: '#250a14', air: ['snow', '#f6d3d5', '#ffffff'] },
+    { base: '#4f6664', lite: '#5a7270', dark: '#455a58', blade: '#7d9891', speck: ['#fbdc6a', '#33424f', '#bcc4d0'], edge: '#0a1213', air: ['dust', '#bcc4d0'] },
+    { base: '#3b2f52', lite: '#45385f', dark: '#322746', blade: '#7a5a9a', speck: ['#f6eedb', '#fbdc6a', '#b863bb'], edge: '#07040f', air: ['ember', '#fbdc6a', '#f6eedb'] },
   ];
-  const BONES = { 0: 1, 3: 1, 6: 1, 10: 1, 13: 1, 18: 1, 19: 1 }; // places with old bones lying about
+  const BONES = { 0: 1, 3: 1, 6: 1, 10: 1, 13: 1, 18: 1, 19: 1, 25: 1, 29: 1, 33: 1, 38: 1 }; // places with old bones lying about
   const smooth = t => t * t * (3 - 2 * t);
   function noise(x, y, s, seed) { const i = Math.floor(x / s), j = Math.floor(y / s), u = smooth(x / s - i), v = smooth(y / s - j), h = SIM.hash; return (h(i, j, seed) * (1 - u) + h(i + 1, j, seed) * u) * (1 - v) + (h(i, j + 1, seed) * (1 - u) + h(i + 1, j + 1, seed) * u) * v; }
   const CH = 96, chunks = new Map(), rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
   function chunk(stage, i, j) {
     const k = stage + ',' + i + ',' + j; let c = chunks.get(k); if (c) return c; if (chunks.size > 90) chunks.delete(chunks.keys().next().value);
-    const L = LAND[stage], B = rgb(L.base), T = rgb(L.lite), D = rgb(L.dark); c = mk(CH, CH); const g = c.getContext('2d'), im = g.createImageData(CH, CH);
+    const L = LAND[stage], B = rgb(L.base), T = rgb(L.lite), D = rgb(L.dark); c = mk(CH, CH); const g = c.getContext('2d', CPU), im = g.createImageData(CH, CH);
     for (let y = 0; y < CH; y++) for (let x = 0; x < CH; x++) { const X = i * CH + x, Y = j * CH + y, n = noise(X, Y, 44, 3 + stage) * .7 + noise(X, Y, 13, 9 + stage) * .3 + (((X + Y) & 1) ? .012 : -.012), q = n > .59 ? T : n < .4 ? D : B, p = (y * CH + x) * 4; im.data[p] = q[0]; im.data[p + 1] = q[1]; im.data[p + 2] = q[2]; im.data[p + 3] = 255; }
     g.putImageData(im, 0, 0);
     for (let n = 0; n < 26; n++) {

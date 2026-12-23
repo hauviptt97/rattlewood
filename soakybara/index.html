@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-ads="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#8ccb6a">
+<title>Soakybara</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="top">
+  <div id="purse"><span class="chip" id="coins"><img alt=""><b>0</b></span></div>
+  <div id="sign"><b></b><span></span></div>
+  <div id="gears"><button id="leave" class="sq" data-l="home" hidden></button><button id="cog" class="sq" data-l="settings"></button></div>
+</div>
+<div id="helps" hidden><button data-help="net" class="round"></button><button data-help="breeze" class="round"></button><button data-help="stool" class="round"></button></div>
+<div id="base"><button id="prev" class="sq" data-l="prev"></button><button id="play" class="go"></button><button id="nextA" class="sq" data-l="nextArea"></button></div>
+<nav id="tabs"><button data-tab="guests" data-l="guests"></button><button data-tab="goals" data-l="goals"></button></nav>
+<section id="sheet" hidden><header><h2></h2><button id="shut" class="sq" data-l="close"></button></header><div id="page"></div></section>
+<div id="tip" hidden></div>
+<div id="hand" hidden></div>
+<div id="card" class="over" hidden><div class="box"></div></div>
+<div id="ad" class="over" hidden><div class="box"><p id="adsay"></p><b id="adleft">5</b><button id="adskip" class="plain"></button></div></div>
+<script src="levels.js"></script>
+<script src="sim.js"></script>
+<script src="art.js"></script>
+<script src="lang.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

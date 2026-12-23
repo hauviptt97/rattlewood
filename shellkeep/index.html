@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en" data-ads="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#8fd05a">
+<title>Shellkeep</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<div id="top">
+  <div id="purse"><span class="chip" id="coins"><img alt=""><b>0</b></span><span class="chip" id="gems"><img alt=""><b>0</b></span></div>
+  <div id="road"><div id="land"></div><div id="pips"></div><div id="bossbar" hidden><i></i><span></span></div></div>
+  <div id="gears"><button id="cog" class="sq" data-l="settings"></button></div>
+</div>
+<div id="side"><button id="speed" class="sq"></button><button id="boost" class="sq film" hidden></button></div>
+<div id="retry" hidden><p></p><div><button id="now" class="go"></button><button id="strong" class="film"></button></div></div>
+<nav id="tabs"><button data-tab="up" data-l="up"></button><button data-tab="book" data-l="book"></button><button data-tab="beast" data-l="beast"></button><button data-tab="goals" data-l="goals"></button><button data-tab="tree" data-l="tree"></button></nav>
+<div id="dock"><button id="stomp" class="round"></button><button id="buy" class="go"></button><button id="auto" class="round"></button></div>
+<section id="sheet" hidden><header><h2></h2><button id="shut" class="sq" data-l="close"></button></header><div id="page"></div></section>
+<div id="tip" hidden></div>
+<div id="hand" hidden></div>
+<div id="card" class="over" hidden><div class="box"></div></div>
+<div id="ad" class="over" hidden><div class="box"><p id="adsay"></p><b id="adleft">5</b><button id="adskip"></button></div></div>
+<div id="langs" hidden></div>
+<script src="sim.js"></script>
+<script src="art.js"></script>
+<script src="lang.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
