@@ -315,13 +315,14 @@ const SIM = (() => {
     }
     if (e.elite) { st.items.push({ k: 'chest', x: e.x, y: e.y, n: 1 }, { k: 'food', x: e.x + 18, y: e.y + 6 }); gem(st, e.x, e.y, 12); return; }
     gem(st, e.x, e.y, e.big ? K.xp * 4 : K.xp);
-    if (rnd(st) < .001 * st.s.luck) st.items.push({ k: treat(st), x: e.x, y: e.y });
+    if (rnd(st) < .001) st.items.push({ k: treat(st), x: e.x, y: e.y });
     if (rnd(st) < (e.big ? .4 : .085)) st.items.push({ k: 'coin', x: e.x + 5, y: e.y, v: Math.round((1 + rnd(st) * 2) * st.plan.coin) });
     if (K.split) for (let i = 0; i < 2; i++) { const f = foe(st, K.split, e.x + (i ? 6 : -6), e.y); f.kx = (i ? 60 : -60); }
     if (K.spore) st.zones.push({ kind: 'spore', x: e.x, y: e.y, r: 20, wait: .5, life: 2.6, d: 5 * st.plan.d, tick: 0 });
   }
   // what turns up on the ground: a drumstick when it is needed, a magnet when there is much to pull in, now and then a star
-  function treat(st) { const w = { food: st.hp < st.max * .6 ? 6 : 2, magnet: st.gems.length > 60 ? 5 : 2.6, star: 1.9 * st.s.luck, bomb: 1.3 }; let r = rnd(st) * (w.food + w.magnet + w.star + w.bomb); for (const k in w) if ((r -= w[k]) <= 0) return k; return 'food'; }
+  const ROUND = ['magnet', 'food', 'star', 'magnet', 'food', 'bomb', 'magnet', 'star']; // what is laid out for the player, in this order and on time. The lucky star is bought with coins, so it only makes the next one come sooner: nothing in it is left to chance
+  function treat(st) { const w = { food: st.hp < st.max * .6 ? 6 : 2, magnet: st.gems.length > 60 ? 5 : 2.6, star: 1.9, bomb: 1.3 }; let r = rnd(st) * (w.food + w.magnet + w.star + w.bomb); for (const k in w) if ((r -= w[k]) <= 0) return k; return 'food'; }
   const TREATS = { food: 1, magnet: 1, star: 1, bomb: 1 };
   function gem(st, x, y, v) {
     if (st.gems.length > 260) { // enough lying about: the two furthest become one, so there is always a new gem where the monster fell
@@ -379,7 +380,7 @@ const SIM = (() => {
     if (calm && t > LEN + 12) for (const e of st.foes) if (e.boss) { e.hp -= e.max * dt / 45; if (e.hp <= 0) die(st, e, 'dawn'); } // morning is coming: a boss that outlives the clock fades within a minute
     if (!st.endless && t >= LEN && !st.foes.some(e => e.last && e.hp > 0)) { st.won = true; st.wonAt = t; st.bolts = []; st.zones = []; for (const f of st.foes) if (f.hp > 0) { f.hp = 0; ev(st, { e: 'die', x: f.x, y: f.y, k: f.k }); } for (const g of st.gems) g.go = g.go || 90; ev(st, { e: 'dawn' }); return; }
     if (st.boss <= 0) st.potAt -= dt; if (st.potAt <= 0) { st.potAt = 9 + rnd(st) * 4; const a = rnd(st) * TAU, r = 90 + rnd(st) * 70; st.items.push({ k: 'pot', x: st.x + Math.cos(a) * r, y: st.y + Math.sin(a) * r }); }
-    if ((st.dropAt -= dt) <= 0) { st.dropAt = (17 + rnd(st) * 7) / st.s.luck; if (st.items.filter(o => TREATS[o.k]).length < 6) { const a = st.face + (rnd(st) - .5) * 2.4, r = 95 + rnd(st) * 70; st.items.push({ k: treat(st), x: st.x + Math.cos(a) * r, y: st.y + Math.sin(a) * r }); } }
+    if ((st.dropAt -= dt) <= 0) { st.dropAt = 20.5 / st.s.luck; if (st.items.filter(o => TREATS[o.k]).length < 6) { const a = st.face + (rnd(st) - .5) * 2.4, r = 95 + rnd(st) * 70, n = st.laid = (st.laid || 0) + 1; st.items.push({ k: n % 2 && st.hp < st.max * .6 ? 'food' : ROUND[(n - 1) % 8], x: st.x + Math.cos(a) * r, y: st.y + Math.sin(a) * r }); } }
   }
   // Small quick ones that cross the screen and are gone: one broad line, a long stream, or two lines that cross.
   function flock(st, A) {
@@ -688,14 +689,18 @@ const SIM = (() => {
     const from = pool(st), out = [...twins(st), ...ripe(st).map(k => '+' + k)].slice(0, 2), up = out.length, n = 3 + (st.gear.slot ? 1 : 0); while (out.length < n && from.length) out.push(draw(st, from));
     if (st.lv <= 3 && !out.some(k => WEAPONS[k])) out[0] = Object.keys(st.guns)[0]; // the first picks always include a weapon
     if (out.length === up) out.push('feast', 'purse');
-    st.choice = out; st.rolls = out.map(() => 1); st.shown = [...out];
+    st.choice = out; st.rolls = out.map(() => 1); st.shown = [...out]; st.nx = [];
   }
   const spare = st => st.choice ? pool(st, st.choice).length : 0; // cards that could still replace one on the table
   function reroll(st, i) { // one free swap for each card of each level, and never back to a card already refused if there is another
     if (!st.choice?.[i] || special(st.choice[i]) || !(st.rolls[i] > 0) || !spare(st)) return false; st.rolls[i]--;
     const fresh = pool(st, st.shown), k = draw(st, fresh.length ? fresh : pool(st, st.choice)); st.choice[i] = k; st.shown.push(k); return true;
   }
-  function gift2(st, i) { if (!st.choice?.[i] || special(st.choice[i]) || st.ads <= 0 || !spare(st)) return false; st.ads--; st.rolls[i]++; return reroll(st, i); } // the swap earned by watching an ad
+  function coming(st, i) { // the card an ad would put in place of this one: chosen once, shown before the ad
+    if (!st.choice?.[i] || special(st.choice[i]) || !spare(st)) return null; st.nx = st.nx || [];
+    if (!st.nx[i] || st.choice.includes(st.nx[i])) { const fresh = pool(st, st.shown || st.choice); st.nx[i] = draw(st, fresh.length ? fresh : pool(st, st.choice)); } return st.nx[i];
+  }
+  function gift2(st, i) { const k = st.ads > 0 && coming(st, i); if (!k) return false; st.ads--; st.choice[i] = k; st.nx[i] = null; st.shown.push(k); return true; } // the swap earned by watching an ad
   function pick(st, i) { const k = st.choice?.[i]; if (!k) return; st.choice = null; if (k === 'feast') heal(st, st.max * .4); else if (k === 'purse') st.coins += Math.round(20 * st.plan.coin); else if (DUOS[k]) join(st, k); else if (k[0] === '+') evolve(st, k.slice(1)); else gain(st, k); }
 
   // ---------- one step ----------
@@ -739,6 +744,6 @@ const SIM = (() => {
     return { x: bx, y: by, dash: quick && (danger > 5 || (danger > 0 && st.hp < st.max * .35) || st.zones.some(z => z.wait > 0 && z.wait < .25 && z.d && inside(z, st.x, st.y, 3))) };
   }
 
-  return { create, step, raise, HAZ, FIRST, pick, reroll, gift2, spare, special, ripe, twins, other, bot, price, fare, gift, derive, plan, prop, hash, CELL, KIND, BOSS, AREAS, MAPS, LEN, ALL, DIFFS, TREATS, WEAPONS, DUOS, PASSIVES, HEROES, PERKS, TRAIN, forge, GEAR, ADS, LAST, SLOTS, NEARS, FARS };
+  return { create, step, raise, HAZ, FIRST, pick, reroll, coming, gift2, spare, special, ripe, twins, other, bot, price, fare, gift, derive, plan, prop, hash, CELL, KIND, BOSS, AREAS, MAPS, LEN, ALL, DIFFS, TREATS, WEAPONS, DUOS, PASSIVES, HEROES, PERKS, TRAIN, forge, GEAR, ADS, LAST, SLOTS, NEARS, FARS };
 })();
 if (typeof module !== 'undefined') module.exports = SIM;

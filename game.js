@@ -381,7 +381,7 @@ function card(k, i) {
 }
 function offer(only) { // only: the one card that was just swapped; the others stay where they are
   mode = 'level'; const more = SIM.spare(st) > 0, ad = more && canAd(); for (const q of ['#cards', '#level']) $(q).classList.toggle('four', st.choice.length > 3);
-  $('#cards').innerHTML = st.choice.map((k, i) => `<div class="slot ${only === undefined || only === i ? '' : 'still'}">${card(k, i)}${SIM.special(k) ? '' : more && st.rolls[i] > 0 ? `<button class="roll plain" data-roll="${i}" aria-label="${T('reroll')} ${about(k).name}">${SVG.roll}<span>${T('reroll')}</span></button>` : ad ? `<button class="roll plain film" data-ad="${i}" aria-label="${T('swapAd')}">${SVG.film}<span>${T('swapAd')}</span></button>` : ''}</div>`).join('');
+  $('#cards').innerHTML = st.choice.map((k, i) => `<div class="slot ${only === undefined || only === i ? '' : 'still'}">${card(k, i)}${SIM.special(k) ? '' : more && st.rolls[i] > 0 ? `<button class="roll plain" data-roll="${i}" aria-label="${T('reroll')} ${about(k).name}">${SVG.roll}<span>${T('reroll')}</span></button>` : ad ? `<button class="roll plain film" data-ad="${i}" aria-label="${T('swapAd')}: ${about(SIM.coming(st, i)).name}"><span class="gets">${SVG.film}<i></i>${px(SIM.coming(st, i), 1.5)}</span><span>${T('swapAd')}</span></button>` : ''}</div>`).join('');
   const note = $('#adnote'); note.hidden = !(ad && st.rolls.some((n, i) => n <= 0 && !SIM.special(st.choice[i]))); note.textContent = T('adNote', { n: st.ads }); show('level');
 }
 const settled = ms => performance.now() - openAt > ms;
