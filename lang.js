@@ -3,6 +3,7 @@ const LANG = {
   en: {
     own: 'English',
     ui: {
+      /*tour*/ howTo: "How to play", skipAll: "Skip", u_next: "Next", u_play: "Play!", u_run: "Put your finger anywhere and drag to run. Your weapon attacks on its own, so just keep away from the monsters.", u_runkey: "Run with WASD or the arrow keys, or hold the mouse button. Your weapon attacks on its own, so just keep away from the monsters.", u_gems: "Beaten monsters drop gems. Walk over them: when this bar is full, you level up and pick something new.", u_clock: "Stay alive until this clock runs out. A boss comes at the end.", u_dash: "Surrounded? Tap the boot to dash through the monsters. Try it!", u_cards: "Pick one. The small pictures at the bottom show which things go together: a weapon at level 6 plus its partner turns into a much stronger one.", u_shop: "You keep the coins from every run, win or lose. Spend them here to get stronger for good.", u_book: "The book shows every weapon you can join, and what you need for each one.", u_start: "The night is full of monsters. Tap Play and try to live through it!", u_go: "Your map is shown here. Tap it to pick another one, then tap Play. Good luck!",
       play: 'Play', buy: 'Buy {n}', short: '{n} coins short', heroes: 'Heroes', shop: 'Upgrades', guide: 'Guide', full: 'Full', change: 'Change',
       health: 'Health', speed: 'Speed', damage: 'Damage', level: 'Level {n}', levelUp: 'Level up!', reroll: 'Swap', newGun: 'New weapon', newItem: 'New item', now: 'Now',
       feast: 'Hot meal', feastSay: 'Heal 40% of your health', purse: 'Coin purse', purseSay: '+{n} coins',
@@ -37,6 +38,7 @@ const LANG = {
   es: {
     own: 'Español',
     ui: {
+      /*tour*/ howTo: "Cómo jugar", skipAll: "Saltar", u_next: "Siguiente", u_play: "¡A jugar!", u_run: "Pon el dedo donde quieras y arrastra para correr. Tu arma ataca sola: tú solo aléjate de los monstruos.", u_runkey: "Corre con WASD o las flechas, o mantén pulsado el ratón. Tu arma ataca sola: tú solo aléjate de los monstruos.", u_gems: "Los monstruos vencidos sueltan gemas. Pásales por encima: con la barra llena subes de nivel y eliges algo nuevo.", u_clock: "Sobrevive hasta que el reloj llegue a cero. Al final viene un jefe.", u_dash: "¿Te rodean? Toca la bota para atravesar a los monstruos. ¡Prueba!", u_cards: "Elige una. Los dibujos de abajo muestran qué cosas combinan: un arma de nivel 6 con su pareja se vuelve mucho más fuerte.", u_shop: "Las monedas de cada partida son tuyas, ganes o pierdas. Gástalas aquí para ser más fuerte para siempre.", u_book: "El libro muestra todas las armas que puedes combinar y qué necesitas para cada una.", u_start: "La noche está llena de monstruos. ¡Toca Jugar e intenta sobrevivir!", u_go: "Aquí ves tu mapa. Tócalo para elegir otro y luego toca Jugar. ¡Suerte!",
       play: 'Jugar', buy: 'Comprar: {n}', short: 'Faltan {n} monedas', heroes: 'Héroes', shop: 'Mejoras', guide: 'Guía', full: 'Máximo', change: 'Cambiar',
       health: 'Vida', speed: 'Velocidad', damage: 'Daño', level: 'Nivel {n}', levelUp: '¡Subes de nivel!', reroll: 'Cambiar', newGun: 'Arma nueva', newItem: 'Objeto nuevo', now: 'Ahora',
       feast: 'Comida caliente', feastSay: 'Recupera el 40% de tu vida', purse: 'Bolsa de monedas', purseSay: '+{n} monedas',
@@ -71,6 +73,7 @@ const LANG = {
   pt: {
     own: 'Português',
     ui: {
+      /*tour*/ howTo: "Como jogar", skipAll: "Pular", u_next: "Próximo", u_play: "Jogar!", u_run: "Ponha o dedo em qualquer lugar e arraste para correr. A arma ataca sozinha: só fique longe dos monstros.", u_runkey: "Corra com WASD ou as setas, ou segure o botão do mouse. A arma ataca sozinha: só fique longe dos monstros.", u_gems: "Monstros vencidos soltam gemas. Passe por cima: com a barra cheia, você sobe de nível e escolhe algo novo.", u_clock: "Fique vivo até o relógio zerar. No fim vem um chefe.", u_dash: "Cercado? Toque na bota para atravessar os monstros. Experimente!", u_cards: "Escolha uma. Os desenhos embaixo mostram o que combina: uma arma no nível 6 com seu par vira outra muito mais forte.", u_shop: "As moedas de cada partida são suas, ganhe ou perca. Gaste aqui para ficar mais forte de vez.", u_book: "O livro mostra todas as armas que dá para juntar e o que cada uma precisa.", u_start: "A noite está cheia de monstros. Toque em Jogar e tente sobreviver!", u_go: "Aqui está o seu mapa. Toque nele para escolher outro e depois toque em Jogar. Boa sorte!",
       play: 'Jogar', buy: 'Comprar: {n}', short: 'Faltam {n} moedas', heroes: 'Heróis', shop: 'Melhorias', guide: 'Guia', full: 'Máximo', change: 'Trocar',
       health: 'Vida', speed: 'Velocidade', damage: 'Dano', level: 'Nível {n}', levelUp: 'Subiu de nível!', reroll: 'Trocar', newGun: 'Arma nova', newItem: 'Item novo', now: 'Agora',
       feast: 'Comida quente', feastSay: 'Recupera 40% da sua vida', purse: 'Saco de moedas', purseSay: '+{n} moedas',
@@ -105,6 +108,7 @@ const LANG = {
   fr: {
     own: 'Français',
     ui: {
+      /*tour*/ howTo: "Comment jouer", skipAll: "Passer", u_next: "Suivant", u_play: "Jouer !", u_run: "Pose le doigt n'importe où et glisse pour courir. Ton arme attaque seule : reste juste loin des monstres.", u_runkey: "Cours avec WASD ou les flèches, ou garde le bouton de la souris enfoncé. Ton arme attaque seule : reste juste loin des monstres.", u_gems: "Les monstres battus lâchent des gemmes. Marche dessus : quand la barre est pleine, tu montes de niveau et tu choisis une nouveauté.", u_clock: "Reste en vie jusqu'à la fin du chrono. Un boss arrive à la fin.", u_dash: "Encerclé ? Touche la botte pour foncer à travers les monstres. Essaie !", u_cards: "Choisis-en une. Les petites images en bas montrent ce qui va ensemble : une arme de niveau 6 et sa partenaire deviennent bien plus fortes.", u_shop: "Tu gardes les pièces de chaque partie, gagnée ou perdue. Dépense-les ici pour devenir plus fort pour de bon.", u_book: "Le livre montre toutes les armes à combiner et ce qu'il faut pour chacune.", u_start: "La nuit grouille de monstres. Touche Jouer et essaie de survivre !", u_go: "Voici ta carte. Touche-la pour en choisir une autre, puis touche Jouer. Bonne chance !",
       play: 'Jouer', buy: 'Acheter {n}', short: 'Il manque {n} pièces', heroes: 'Héros', shop: 'Bonus', guide: 'Guide', full: 'Max', change: 'Changer',
       health: 'Vie', speed: 'Vitesse', damage: 'Dégâts', level: 'Niveau {n}', levelUp: 'Niveau supérieur !', reroll: 'Changer', newGun: 'Nouvelle arme', newItem: 'Nouvel objet', now: 'Tout de suite',
       feast: 'Repas chaud', feastSay: 'Rend 40% de ta vie', purse: 'Bourse de pièces', purseSay: '+{n} pièces',
@@ -139,6 +143,7 @@ const LANG = {
   de: {
     own: 'Deutsch',
     ui: {
+      /*tour*/ howTo: "So geht es", skipAll: "Überspringen", u_next: "Weiter", u_play: "Spielen!", u_run: "Leg den Finger irgendwo hin und zieh, um zu laufen. Deine Waffe greift von allein an. Halte nur Abstand zu den Monstern.", u_runkey: "Lauf mit WASD oder den Pfeiltasten oder halte die Maustaste gedrückt. Deine Waffe greift von allein an. Halte nur Abstand zu den Monstern.", u_gems: "Besiegte Monster lassen Edelsteine fallen. Lauf darüber: Ist der Balken voll, steigst du auf und suchst dir etwas Neues aus.", u_clock: "Überlebe, bis die Uhr abgelaufen ist. Am Ende kommt ein Boss.", u_dash: "Umzingelt? Tippe auf den Stiefel und flitz durch die Monster. Probier es!", u_cards: "Such dir eine aus. Die kleinen Bilder unten zeigen, was zusammenpasst: Eine Waffe auf Stufe 6 wird mit ihrem Partner viel stärker.", u_shop: "Die Münzen aus jeder Runde behältst du, ob gewonnen oder verloren. Hier machst du dich damit dauerhaft stärker.", u_book: "Das Buch zeigt alle Waffen, die man verbinden kann, und was man dafür braucht.", u_start: "Die Nacht ist voller Monster. Tippe auf Spielen und versuche zu überleben!", u_go: "Hier steht deine Karte. Tippe darauf, um eine andere zu wählen, dann auf Spielen. Viel Glück!",
       play: 'Spielen', buy: '{n} kaufen', short: '{n} Münzen fehlen', heroes: 'Helden', shop: 'Upgrades', guide: 'Hilfe', full: 'Voll', change: 'Ändern',
       health: 'Leben', speed: 'Tempo', damage: 'Schaden', level: 'Level {n}', levelUp: 'Level geschafft!', reroll: 'Tauschen', newGun: 'Neue Waffe', newItem: 'Neues Item', now: 'Sofort',
       feast: 'Warmes Essen', feastSay: 'Heilt 40% deines Lebens', purse: 'Münzbeutel', purseSay: '+{n} Münzen',
@@ -173,6 +178,7 @@ const LANG = {
   tr: {
     own: 'Türkçe',
     ui: {
+      /*tour*/ howTo: "Nasıl oynanır", skipAll: "Atla", u_next: "İleri", u_play: "Oyna!", u_run: "Parmağını herhangi bir yere koy ve koşmak için sürükle. Silahın kendi saldırır, sen canavarlardan uzak dur.", u_runkey: "WASD veya ok tuşlarıyla koş ya da fare düğmesini basılı tut. Silahın kendi saldırır, sen canavarlardan uzak dur.", u_gems: "Yenilen canavarlar taş düşürür. Üzerlerinden geç: çubuk dolunca seviye atlar ve yeni bir şey seçersin.", u_clock: "Süre bitene kadar hayatta kal. Sonda bir patron gelir.", u_dash: "Etrafın mı sarıldı? Canavarların içinden geçmek için çizmeye dokun. Dene!", u_cards: "Birini seç. Alttaki küçük resimler neyin neyle uyduğunu gösterir: 6. seviye silah eşiyle birleşince çok daha güçlü olur.", u_shop: "Kazansan da kaybetsen de her oyunun parası sende kalır. Kalıcı olarak güçlenmek için burada harca.", u_book: "Kitap, birleştirebileceğin tüm silahları ve her biri için gerekenleri gösterir.", u_start: "Gece canavarlarla dolu. Oyna'ya dokun ve hayatta kalmaya çalış!", u_go: "Haritan burada yazar. Başkasını seçmek için ona dokun, sonra Oyna'ya dokun. Bol şans!",
       play: 'Oyna', buy: '{n} satın al', short: '{n} altın eksik', heroes: 'Kahramanlar', shop: 'Geliştir', guide: 'Rehber', full: 'Dolu', change: 'Değiştir',
       health: 'Can', speed: 'Hız', damage: 'Hasar', level: 'Seviye {n}', levelUp: 'Seviye atladın!', reroll: 'Değiştir', newGun: 'Yeni silah', newItem: 'Yeni eşya', now: 'Hemen',
       feast: 'Sıcak yemek', feastSay: 'Canının %40’ını yeniler', purse: 'Altın kesesi', purseSay: '+{n} altın',
@@ -207,6 +213,7 @@ const LANG = {
   ru: {
     own: 'Русский',
     ui: {
+      /*tour*/ howTo: "Как играть", skipAll: "Пропустить", u_next: "Далее", u_play: "Играть!", u_run: "Положи палец куда угодно и веди, чтобы бежать. Оружие бьёт само, просто держись подальше от монстров.", u_runkey: "Беги с помощью WASD, стрелок или зажатой кнопки мыши. Оружие бьёт само, просто держись подальше от монстров.", u_gems: "Из побеждённых монстров падают кристаллы. Пробеги по ним: когда полоска заполнится, уровень вырастет и можно выбрать новинку.", u_clock: "Продержись, пока не выйдет время. В конце придёт босс.", u_dash: "Окружили? Нажми на сапог, чтобы проскочить сквозь монстров. Попробуй!", u_cards: "Выбери одну. Картинки внизу показывают, что с чем сочетается: оружие 6 уровня и его пара дают оружие куда сильнее.", u_shop: "Монеты остаются после каждого забега, даже проигранного. Трать их здесь, чтобы стать сильнее навсегда.", u_book: "В книге показано всё оружие, которое можно соединить, и что для этого нужно.", u_start: "Ночь полна монстров. Нажми «Играть» и попробуй выжить!", u_go: "Здесь показана твоя карта. Нажми на неё, чтобы выбрать другую, потом нажми «Играть». Удачи!",
       play: 'Играть', buy: 'Купить: {n}', short: 'Не хватает: {n}', heroes: 'Герои', shop: 'Улучшения', guide: 'Справка', full: 'Макс.', change: 'Сменить',
       health: 'Здоровье', speed: 'Скорость', damage: 'Урон', level: 'Уровень {n}', levelUp: 'Новый уровень!', reroll: 'Сменить', newGun: 'Новое оружие', newItem: 'Новый предмет', now: 'Сразу',
       feast: 'Горячая еда', feastSay: 'Лечит 40% здоровья', purse: 'Кошель монет', purseSay: 'Монеты: +{n}',
@@ -241,6 +248,7 @@ const LANG = {
   vi: {
     own: 'Tiếng Việt',
     ui: {
+      /*tour*/ howTo: "Cách chơi", skipAll: "Bỏ qua", u_next: "Tiếp", u_play: "Chơi thôi!", u_run: "Đặt ngón tay ở đâu cũng được rồi kéo để chạy. Vũ khí tự đánh, bạn chỉ cần né quái.", u_runkey: "Chạy bằng WASD, phím mũi tên hoặc giữ chuột. Vũ khí tự đánh, bạn chỉ cần né quái.", u_gems: "Quái chết rơi ra ngọc. Chạy ngang qua để nhặt: thanh này đầy là lên cấp và được chọn đồ mới.", u_clock: "Sống sót tới khi hết giờ. Cuối cùng sẽ có trùm ra.", u_dash: "Bị vây thì bấm chiếc giày để lướt xuyên qua quái. Thử đi!", u_cards: "Chọn một thẻ. Hình nhỏ ở dưới cho biết món nào hợp với món nào: vũ khí cấp 6 cộng với món đi cặp sẽ ghép ra vũ khí mạnh hơn hẳn.", u_shop: "Thắng hay thua thì xu vẫn giữ lại. Dùng xu ở đây để mạnh lên vĩnh viễn.", u_book: "Sổ tay ghi đủ các vũ khí ghép được và mỗi món cần những gì.", u_start: "Đêm nay đầy quái. Bấm Chơi rồi ráng sống sót nhé!", u_go: "Đây là map bạn sắp chơi. Bấm vào để chọn map khác, rồi bấm Chơi. Chúc may mắn!",
       play: 'Chơi', buy: 'Mua {n}', short: 'Thiếu {n} xu', heroes: 'Nhân vật', shop: 'Nâng cấp', guide: 'Sổ tay', full: 'Tối đa', change: 'Đổi',
       health: 'Máu', speed: 'Tốc độ', damage: 'Sát thương', level: 'Cấp {n}', levelUp: 'Lên cấp!', reroll: 'Đổi', newGun: 'Vũ khí mới', newItem: 'Đồ mới', now: 'Dùng ngay',
       feast: 'Bữa ăn nóng', feastSay: 'Hồi 40% máu', purse: 'Túi xu', purseSay: '+{n} xu',
@@ -275,6 +283,7 @@ const LANG = {
   zh: {
     own: '简体中文',
     ui: {
+      /*tour*/ howTo: "玩法", skipAll: "跳过", u_next: "下一步", u_play: "开始玩！", u_run: "手指放在任意位置拖动就能跑。武器会自动攻击，你只要躲开怪物。", u_runkey: "用 WASD、方向键或按住鼠标来跑。武器会自动攻击，你只要躲开怪物。", u_gems: "打倒的怪物会掉宝石。走过去捡起来：这条满了就会升级，可以选一样新东西。", u_clock: "活到时间结束。最后会有首领出现。", u_dash: "被包围了？点靴子就能冲过怪物。试试看！", u_cards: "选一张。下面的小图告诉你哪些东西能搭配：6 级武器加上它的搭档，会变成强得多的武器。", u_shop: "不管输赢，每局的金币都归你。在这里花掉，永久变强。", u_book: "图鉴里有所有能合成的武器，以及各需要什么。", u_start: "今晚到处都是怪物。点开始，努力活下来吧！", u_go: "这里是你要玩的地图。点它可以换一张，然后点开始。祝你好运！",
       play: '开始', buy: '购买{n}', short: '还差{n}金币', heroes: '角色', shop: '升级', guide: '图鉴', full: '已满', change: '更换',
       health: '生命', speed: '速度', damage: '伤害', level: '{n}级', levelUp: '升级了!', reroll: '换', newGun: '新武器', newItem: '新道具', now: '立即生效',
       feast: '热腾腾的饭', feastSay: '恢复40%生命', purse: '钱袋', purseSay: '+{n}金币',
@@ -309,6 +318,7 @@ const LANG = {
   ja: {
     own: '日本語',
     ui: {
+      /*tour*/ howTo: "あそびかた", skipAll: "スキップ", u_next: "つぎへ", u_play: "あそぶ！", u_run: "どこでもいいのでゆびをおいて、動かすと走るよ。武器はかってに攻撃するから、敵からにげてね。", u_runkey: "WASDか矢印キー、またはマウスの長おしで走るよ。武器はかってに攻撃するから、敵からにげてね。", u_gems: "たおした敵はジェムを落とすよ。上を通ってひろおう。ゲージがいっぱいになるとレベルが上がって、新しいものをえらべるよ。", u_clock: "時間がなくなるまで生きのころう。さいごにボスが来るよ。", u_dash: "かこまれたらブーツをタップ。敵をすりぬけてダッシュするよ。やってみて！", u_cards: "1枚えらんでね。下の小さな絵は、組みあわせのヒントだよ。レベル6の武器と相棒がそろうと、ずっと強い武器になるよ。", u_shop: "勝っても負けてもコインはのこるよ。ここでつかうと、ずっと強くなれるよ。", u_book: "図鑑には、合体できる武器と、ひつようなものがのっているよ。", u_start: "夜は敵だらけ。「あそぶ」をタップして、生きのころう！", u_go: "ここにマップが出ているよ。タップするとほかのマップをえらべるよ。つぎに「あそぶ」をタップ。がんばって！",
       play: 'あそぶ', buy: '{n}を買う', short: 'あと{n}コイン', heroes: 'キャラ', shop: '強化', guide: '図鑑', full: '最大', change: '変更',
       health: '体力', speed: '速さ', damage: '攻撃', level: 'レベル{n}', levelUp: 'レベルアップ!', reroll: '交換', newGun: '新しい武器', newItem: '新しい道具', now: 'すぐ使う',
       feast: 'あったかごはん', feastSay: '体力を40%回復', purse: 'コイン袋', purseSay: '+{n}コイン',
@@ -343,6 +353,7 @@ const LANG = {
   ko: {
     own: '한국어',
     ui: {
+      /*tour*/ howTo: "게임 방법", skipAll: "건너뛰기", u_next: "다음", u_play: "시작!", u_run: "아무 데나 손가락을 대고 끌면 달려요. 무기는 알아서 공격하니 괴물만 피해요.", u_runkey: "WASD나 화살표 키로, 또는 마우스를 누른 채 달려요. 무기는 알아서 공격하니 괴물만 피해요.", u_gems: "쓰러진 괴물은 보석을 떨어뜨려요. 지나가며 주워요. 막대가 가득 차면 레벨이 올라 새것을 골라요.", u_clock: "시간이 다 될 때까지 살아남아요. 마지막에는 보스가 와요.", u_dash: "둘러싸였나요? 장화를 누르면 괴물 사이로 돌진해요. 해 봐요!", u_cards: "하나를 골라요. 아래 작은 그림은 어울리는 짝이에요. 6레벨 무기와 짝이 모이면 훨씬 센 무기가 돼요.", u_shop: "이기든 지든 코인은 남아요. 여기서 쓰면 영원히 강해져요.", u_book: "도감에는 합칠 수 있는 무기와 필요한 것이 모두 나와요.", u_start: "밤은 괴물로 가득해요. 시작을 눌러 살아남아 봐요!", u_go: "여기에 플레이할 맵이 나와요. 누르면 다른 맵을 고를 수 있어요. 그다음 시작을 눌러요. 행운을 빌어요!",
       play: '시작', buy: '{n} 구매', short: '{n}코인 부족', heroes: '캐릭터', shop: '강화', guide: '도감', full: '최대', change: '변경',
       health: '체력', speed: '속도', damage: '공격', level: '레벨 {n}', levelUp: '레벨 업!', reroll: '교체', newGun: '새 무기', newItem: '새 도구', now: '바로 사용',
       feast: '따뜻한 식사', feastSay: '체력 40% 회복', purse: '동전 주머니', purseSay: '+{n}코인',

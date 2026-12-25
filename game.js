@@ -18,7 +18,7 @@ const save = (() => {
   const prog = each(d => whole(r.prog?.[d], 0, 0, ALL)), wide = Math.min(AREAS.length - 1, Math.floor(Math.max(...Object.values(prog)) / MAPS)); // prog: how many maps are cleared
   const lang = has(LANG, r.lang) ? r.lang : (navigator.languages || [navigator.language || 'en']).map(l => String(l).slice(0, 2).toLowerCase()).find(l => has(LANG, l)) || 'en';
   let back = 0; for (let i = whole(r.perks?.reroll, 0, 0, 4); i > 0; i--) back += Math.round(20 * Math.pow(1.5, i - 1)) * 5; // an upgrade that no longer exists: the coins come back
-  return { lang, coins: whole(r.coins, 0, 0, 1e9) + whole(r.bank, 0, 0, 1e6) + back, bank: 0, own: [...new Set(own)], hero: own.includes(r.hero) ? r.hero : 'bram', mode: r.mode === 'endless' ? 'endless' : 'map', diff: has(DIFFS, r.diff) ? r.diff : 'normal', prog, at: each(d => whole(r.at?.[d], 0, 0, Math.min(ALL - 1, prog[d]))), far: whole(r.far, 0, 0, wide), long: each(d => whole(r.long?.[d], 0, 0, 1e6)), made: (Array.isArray(r.made) ? [...new Set(r.made)] : []).filter(k => typeof k === 'string' && (has(WEAPONS, k) || has(DUOS, k))), perks, mute: r.mute === true, speed: whole(r.speed, 1, 1, 2), runs: whole(r.runs, 0, 0, 1e9), sum: some(r.sum, ['kill', 'boss', 'day']), cup: some(r.cup, Object.keys(CUPS), 6), xp: some(r.xp, Object.keys(HEROES)), train: some(r.train, Object.keys(WEAPONS), SIM.TRAIN), gift: some(r.gift, ['n', 'on']), day: some(r.day, ['on', 'tier', 'paid', 'night', ...Object.keys(TASKS)]), seen: r.seen && typeof r.seen === 'object' && !Array.isArray(r.seen) ? r.seen : {} };
+  return { lang, coins: whole(r.coins, 0, 0, 1e9) + whole(r.bank, 0, 0, 1e6) + back, bank: 0, own: [...new Set(own)], hero: own.includes(r.hero) ? r.hero : 'bram', mode: r.mode === 'endless' ? 'endless' : 'map', diff: has(DIFFS, r.diff) ? r.diff : 'normal', prog, at: each(d => whole(r.at?.[d], 0, 0, Math.min(ALL - 1, prog[d]))), far: whole(r.far, 0, 0, wide), long: each(d => whole(r.long?.[d], 0, 0, 1e6)), made: (Array.isArray(r.made) ? [...new Set(r.made)] : []).filter(k => typeof k === 'string' && (has(WEAPONS, k) || has(DUOS, k))), perks, mute: r.mute === true, speed: whole(r.speed, 1, 1, 2), runs: whole(r.runs, 0, 0, 1e9), tour: Tour.read(r.tour), sum: some(r.sum, ['kill', 'boss', 'day']), cup: some(r.cup, Object.keys(CUPS), 6), xp: some(r.xp, Object.keys(HEROES)), train: some(r.train, Object.keys(WEAPONS), SIM.TRAIN), gift: some(r.gift, ['n', 'on']), day: some(r.day, ['on', 'tier', 'paid', 'night', ...Object.keys(TASKS)]), seen: r.seen && typeof r.seen === 'object' && !Array.isArray(r.seen) ? r.seen : {} };
 })();
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 const mapNo = m => `${Math.floor(m / MAPS) + 1}-${m % MAPS + 1}`, reach = () => Math.min(AREAS.length - 1, Math.floor(Math.max(...Object.values(save.prog)) / MAPS)); // the furthest place seen on any difficulty
@@ -87,6 +87,7 @@ setInterval(() => {
 }, 100);
 
 // ---------- state ----------
+let TOUR = null; // the guided tour, lessons.js
 let mode = 'camp', st = null, acc = 0, slow = 0, shake = 0, clock = 0, red = 0, white = 0, sayFor = 0, openAt = 0, hot = -1, look = save.hero, tab = 'heroes', view = spot().area, endIn = 0, bankAt = 0, pace = 1, speed = 1;
 const V = { W: 0, H: 0, d: 1, s: 3, w: 0, h: 0, ox: 0, oy: 0, dark: null, tall: false }, fx = { bits: [], nums: [], marks: [], trail: [], weather: [] };
 const keys = new Set(), hand = { id: null, x0: 0, y0: 0, x: 0, y: 0, on: false, mouse: false }; let wantDash = false;
@@ -334,7 +335,7 @@ const card2 = (img, name, text, cls = '') => `<div class="row2 ${cls}">${img}<sp
 function book() { // what joins with what; the result stays ??? until the player has made it once
   const done = t => save.made.filter(k => t[k]).length, sum = (a, b, c, ok, say) => `<div class="${ok ? 'ok' : ''}"><span class="sum"><i>${a}</i><em>+</em><i>${b}</i><em>=</em><i class="${ok ? 'got' : 'no'}">${ok ? c : '<b>???</b>'}</i></span>${ok ? `<small>${say}</small>` : ''}</div>`;
   const half = k => save.made.includes(k) ? px('evo_' + k, 2) + TX.guns[k].evo : px(k, 2) + `<span>${TX.guns[k].name} <u>${T('tier', { n: 1 })}</u></span>`;
-  return `<h3>${T('gEvo')} <small>${T('gDone', { n: done(WEAPONS), m: Object.keys(WEAPONS).length })}</small></h3><p>${T('gEvoSay')}</p><div class="mix">` + Object.entries(WEAPONS).map(([k, w]) => sum(px(k, 2) + TX.guns[k].name, px(w.pair, 2) + TX.items[w.pair].name, px('evo_' + k, 2) + TX.guns[k].evo, save.made.includes(k), TX.guns[k].evoSay)).join('')
+  return `<button class="plain" data-teach="1">${T('howTo')}</button><h3>${T('gEvo')} <small>${T('gDone', { n: done(WEAPONS), m: Object.keys(WEAPONS).length })}</small></h3><p>${T('gEvoSay')}</p><div class="mix">` + Object.entries(WEAPONS).map(([k, w]) => sum(px(k, 2) + TX.guns[k].name, px(w.pair, 2) + TX.items[w.pair].name, px('evo_' + k, 2) + TX.guns[k].evo, save.made.includes(k), TX.guns[k].evoSay)).join('')
     + `</div><h3>${T('gDuo')} <small>${T('gDone', { n: done(DUOS), m: Object.keys(DUOS).length })}</small></h3><p>${T('gDuoSay')}</p><div class="mix">` + Object.entries(DUOS).map(([k, d]) => sum(half(d.of[0]), half(d.of[1]), px('duo_' + k, 2) + TX.duos[k].name, save.made.includes(k), TX.duos[k].say)).join('')
     + `</div><h3>${T('gItems')}</h3><div class="mix">` + ['gem2', 'coin', 'food', 'magnet', 'star', 'bomb', 'pot', 'chest'].map((k, i) => card2(px(k === 'magnet' ? 'it_magnet' : k === 'pot' ? 'it_pot' : k, 2), ...TX.ground[i])).join('') + card2(px('slot', 2), T('slot'), T('slotSay')) + '</div>';
 }
@@ -492,18 +493,15 @@ click('#where', e => { // way to play, difficulty, map
 click('#cards', e => { const r = e.target.closest('.roll'), c = e.target.closest('.card'); if (r) r.dataset.roll ? reroll(+r.dataset.roll) : watch(+r.dataset.ad); else if (c) take(+c.dataset.i); });
 click('#grid', e => { const b = e.target.closest('button'); if (b) { sfx.tok(); choose(b.dataset.hero); } });
 click('#shop', e => { const b = e.target.closest('button'); if (!b) return; const w = b.dataset.train; if (w) { const lv = save.train[w] || 0, c = SIM.forge(lv); if (lv >= SIM.TRAIN || save.coins < c) return; save.coins -= c; save.train[w] = lv + 1; persist(); sfx.buy(); page(); return; } const k = b.dataset.perk, c = SIM.price(k, save.perks[k]); if (save.perks[k] >= PERKS[k].max || save.coins < c) return; save.coins -= c; save.perks[k]++; persist(); sfx.buy(); page(); });
+for (const k of ['#guide', '#notes']) $(k).addEventListener('click', e => { if (e.target.closest('[data-teach]')) { wake(); if (mode === 'rest') { leaf(false); unpause(); } else turn('heroes'); TOUR.again(); } }); // read the first steps once more
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => { wake(); turn(b.dataset.tab); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); keep(); ac?.suspend?.(); } else if (ac) ac.resume(); }); addEventListener('blur', () => { keys.clear(); pause(); }); addEventListener('pagehide', keep);
 let resizeAt = 0; addEventListener('resize', () => { clearTimeout(resizeAt); resizeAt = setTimeout(() => { layout(); if (mode === 'camp') camp(); else { shown = ''; hud(); } }, 80); });
 
-function coach() { // four short hints, each shown once ever
+function coach() { // short hints during a run, each shown once ever; the first steps are in lessons.js
   if (sayFor > 0) return; // never talks over something that just happened
-  const t = st.t, touch = document.body.classList.contains('touch');
-  if (t > .5) once('move', T(touch ? 'hMoveT' : 'hMove'), 5);
-  else return; const two = SIM.twins(st)[0], ripe = SIM.ripe(st)[0]; if (two && !st.told?.[two]) { (st.told = st.told || {})[two] = 1; const [a, b] = DUOS[two].of; say(T('hDuo', { a: TX.guns[a].evo, b: TX.guns[b].evo }), 4.5); } else if (ripe && !st.told?.[ripe]) { (st.told = st.told || {})[ripe] = 1; say(T('hReady', { n: TX.guns[ripe].name }), 4); }
+  const t = st.t; if (t < .5) return; const two = SIM.twins(st)[0], ripe = SIM.ripe(st)[0]; if (two && !st.told?.[two]) { (st.told = st.told || {})[two] = 1; const [a, b] = DUOS[two].of; say(T('hDuo', { a: TX.guns[a].evo, b: TX.guns[b].evo }), 4.5); } else if (ripe && !st.told?.[ripe]) { (st.told = st.told || {})[ripe] = 1; say(T('hReady', { n: TX.guns[ripe].name }), 4); }
   if (t > 2.4 && !st.warned && hazards().length) { st.warned = 1; const l = hazards(), fresh = l.find(k => !save.seen['hz_' + k]); if (fresh) once('hz_' + fresh, TX.haz[fresh].say, 4); else say(l.map(k => TX.haz[k].name).join(' + '), 2); return; }
-  if (t > 8 && st.gems.length > 2) once('gems', T('hGems'), 4);
-  if (t > 20 && st.dashCd <= 0) once('dash', T(touch ? 'hDashT' : 'hDash'), 4.5);
   if (t > 14 && st.items.some(o => o.k === 'pot')) { if (t > 30) once('pot', T('hPot'), 4); }
 }
 
@@ -511,8 +509,8 @@ function coach() { // four short hints, each shown once ever
 let then = performance.now();
 function tick(now) {
   requestAnimationFrame(tick); // first, so one bad frame cannot stop the game for good
-  const rawDt = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; if (mode !== 'rest') clock += rawDt;
-  if (mode === 'play') {
+  const rawDt = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; if (mode !== 'rest') clock += rawDt; if (TOUR?.tick(now)) { $('#say').classList.remove('on'); sayFor = 0; }
+  if (mode === 'play' && !TOUR?.still) {
     acc += rawDt * (slow > 0 ? .3 : 1) * pace * speed; slow = Math.max(0, slow - rawDt);
     const t0 = performance.now(), fast = speed > 1 && pace === 1; let n = 0; // a slow device drops the extra speed instead of the frame rate
     while (acc >= DT) { if (fast && ++n > 3 && performance.now() - t0 > 14) { acc = 0; break; } acc -= DT; SIM.step(st, DT, wanted()); if (st.dash > 0 && Math.floor(st.t * 60) % 2 === 0) fx.trail.push({ x: st.x, y: st.y, f: st.fx < 0, t: .22 }); if (st.choice || st.chest || st.over) { acc = 0; break; } }
@@ -532,4 +530,4 @@ function tick(now) {
 $('#pause').innerHTML = SVG.pause; $('#flag').innerHTML = px('star', 1.6); $('#less').innerHTML = SVG.left; $('#more').innerHTML = SVG.right; $('#dash img').outerHTML = px('boots', 4); speak2(save.lang);
 document.body.classList.toggle('touch', matchMedia('(pointer: coarse)').matches);
 layout(); camp(); document.fonts?.ready.then(() => { if (mode === 'camp') camp(); }); requestAnimationFrame(tick);
-window.rattle = { get st() { return st; }, set st(v) { st = v; }, get mode() { return mode; }, set pace(v) { pace = v; }, get speed() { return speed; }, save, V, fx, portal, begin, fresh, finish, camp, wanted, turn, today, claim, tonight, rise, roam, page, get pack() { return pack; }, speak: c => { speak2(c); if (mode === 'camp') page(); }, spot }; // used by the test scripts
+window.rattle = { get TOUR() { return TOUR; }, get st() { return st; }, set st(v) { st = v; }, get mode() { return mode; }, set pace(v) { pace = v; }, get speed() { return speed; }, save, V, fx, portal, begin, fresh, finish, camp, wanted, turn, today, claim, tonight, rise, roam, page, get pack() { return pack; }, speak: c => { speak2(c); if (mode === 'camp') page(); }, spot }; // used by the test scripts

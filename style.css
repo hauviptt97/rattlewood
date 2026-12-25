@@ -199,3 +199,13 @@ body:not([data-page=play]) #dash { visibility: hidden; }
 @media (max-width: 499px) and (min-height: 721px) and (max-height: 900px) and (max-aspect-ratio: 1/1) { .four { gap: 7px !important; } .four .card { padding-block: .4em !important; } }
 @media (min-height: 373px) and (max-height: 420px) and (min-aspect-ratio: 1/1) { #who { gap: .2em; } #gun { padding-block: .25em; } }
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) { #gun b { font-size: calc(var(--t) * 1.45); } #gun > span { min-width: 0; } }
+
+/* the guided tour: dark all around, a frame on what matters, the words beside it */
+#tour { position: fixed; inset: 0; z-index: 6; pointer-events: none; font-size: calc(var(--t) * .95); } #tour[hidden], #tour [hidden] { display: none; }
+#tour > i { position: fixed; background: #120c1ac4; pointer-events: auto; } #tour > u { position: fixed; pointer-events: auto; box-shadow: 0 0 0 var(--u) var(--gold), 0 0 0 calc(var(--u) * 2) var(--ink); animation: tour-ring .8s steps(2) infinite; } #tour.does > u { pointer-events: none; }
+#tour .say { position: fixed; pointer-events: auto; background: var(--bone); color: var(--ink); box-shadow: 0 calc(var(--u) * -1) var(--ink), 0 var(--u) var(--ink), calc(var(--u) * -1) 0 var(--ink), var(--u) 0 var(--ink); padding: .6em .8em .7em; display: grid; gap: .45em; } #tour p { margin: 0; font-size: 1.18em; line-height: 1.12; text-align: center; }
+#tour .feet { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .5em; } #tour .feet span { color: var(--mud); } #tour .skip { justify-self: start; background: none; border: 0; padding: .3em .3em; min-height: 38px; font: inherit; color: #6b5540; text-decoration: underline; cursor: pointer; }
+#tour .on { justify-self: end; border: 0; background: var(--fire); color: #fff; font: inherit; font-size: 1.1em; padding: .25em .9em .3em; min-height: 38px; cursor: pointer; box-shadow: 0 calc(var(--u) * -1) var(--ink), 0 var(--u) var(--ink), calc(var(--u) * -1) 0 var(--ink), var(--u) 0 var(--ink), inset 0 calc(var(--u) * -1) var(--ember); }
+#tour > b { position: fixed; width: 42px; height: 49px; pointer-events: none; animation: tour-nudge .7s steps(2) infinite alternate; } #tour > b svg { width: 100%; height: 100%; display: block; } #tour > b.sway { animation: tour-sway 1.6s ease-in-out infinite alternate; }
+@keyframes tour-ring { 50% { box-shadow: 0 0 0 var(--u) #fff3c4, 0 0 0 calc(var(--u) * 2) var(--ink); } } @keyframes tour-nudge { to { transform: translateY(9px); } } @keyframes tour-sway { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+[data-teach] { display: block; margin: 0 auto calc(var(--u) * 3); }
