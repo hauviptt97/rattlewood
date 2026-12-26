@@ -209,3 +209,7 @@ body:not([data-page=play]) #dash { visibility: hidden; }
 #tour > b { position: fixed; width: 42px; height: 49px; pointer-events: none; animation: tour-nudge .7s steps(2) infinite alternate; } #tour > b svg { width: 100%; height: 100%; display: block; } #tour > b.sway { animation: tour-sway 1.6s ease-in-out infinite alternate; }
 @keyframes tour-ring { 50% { box-shadow: 0 0 0 var(--u) #fff3c4, 0 0 0 calc(var(--u) * 2) var(--ink); } } @keyframes tour-nudge { to { transform: translateY(9px); } } @keyframes tour-sway { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
 [data-teach] { display: block; margin: 0 auto calc(var(--u) * 3); }
+.pair { display: flex; gap: .8em; justify-content: center; } .sq.dim svg { opacity: .45; }
+#grid button.star:not([aria-pressed=true]) { background: #d8c2ee; } #grid .star.away > img { opacity: 1; }
+@media (min-aspect-ratio: 1/1), (max-height: 640px) { #grid:has(button:nth-child(15)) { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 499px) and (max-height: 660px) and (max-aspect-ratio: 1/1) { #heroes:has(#grid button:nth-child(15)) #who p.q { display: none; } } /* three rows of heroes: the joke gives way */

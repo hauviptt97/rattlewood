@@ -212,6 +212,7 @@ const SIM = (() => {
     gretel:  { gun: 'turret', cost: 12000, hp: 95, plus: { cd: .15, magnet: .4 } },
     moss:    { gun: 'thorn', cost: 16000, hp: 210, plus: { armor: 3, regen: 1.2, speed: -.18 } },
     nyx:     { gun: 'cat', cost: 20000, hp: 90, plus: { amount: 1, speed: .15 } },
+    vesper:  { star: 1, gun: 'storm', hp: 110, plus: { might: .15, speed: .12, greed: .25 } }, // sold in the shop of the app only: a look of his own, not more power than the others
   };
 
   // Bought with coins between runs, kept for good.

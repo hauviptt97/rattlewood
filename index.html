@@ -6,7 +6,7 @@
 <title>Rattlewood</title>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=c4b196c8">
+<link rel="stylesheet" href="style.css?v=9263ef8b">
 </head>
 <body>
 <canvas id="c" aria-label="A villager in a field at night, surrounded by monsters."></canvas>
@@ -15,7 +15,7 @@
   <div id="xp"><i></i><b></b></div>
   <div id="kit"></div><button id="fast" class="sq"></button>
   <div id="mid"><b id="clock"></b><div id="boss" hidden><div class="foe"><span></span><div class="bar"><i></i></div></div><div class="foe"><span></span><div class="bar"><i></i></div></div></div></div>
-  <div id="right"><span id="purse"></span><span id="kills"></span><button class="sq sound"></button><button id="pause" class="sq" data-l="pause"></button></div>
+  <div id="right"><span id="purse"></span><span id="kills"></span><button id="pause" class="sq" data-l="pause"></button></div>
   <p id="say" role="status"></p>
   <button id="dash" data-l="dash"><i></i><img alt=""></button>
 </div>
@@ -23,7 +23,7 @@
 
 <h1 id="title">Rattle<br>wood</h1>
 <div id="camp" class="panel" hidden>
-  <div id="tools"><button id="tongue" class="plain" data-l="lang"></button><button class="sq sound"></button><div id="langs" hidden></div></div>
+  <div id="tools"><button id="tongue" class="plain" data-l="lang"></button><button class="sq sound"></button><button class="sq tune"></button><div id="langs" hidden></div></div>
   <div class="tabs"><button data-tab="heroes" data-t="heroes"></button><button data-tab="shop" data-t="shop"></button><button data-tab="guide" data-t="guide"></button><button id="flag" data-tab="goals" data-l="goals"></button><span id="bank"></span></div>
   <div id="body"><div id="heroes"><div id="grid"></div><div id="who"></div></div>
   <div id="shop" hidden></div><div id="guide" class="book" hidden></div><div id="goals" class="book" hidden></div>
@@ -36,14 +36,16 @@
 <div id="boost" class="over" hidden><div class="panel box"><h2 data-t="pace"></h2><p id="boostsay"></p><div class="row"><button class="plain" data-pace="1">x1</button><button class="plain" data-pace="2">x2</button></div><button id="x3" class="roll plain film"></button></div></div>
 <div id="rise" class="over" hidden><div class="panel box"><h2 data-t="rise"></h2><p id="risesay"></p><button id="riseon" class="roll plain film"></button><button id="riseno" class="plain" data-t="riseNo"></button></div></div>
 <div id="chest" class="over" hidden><div class="panel box"><img alt=""><h2></h2><div id="loot"></div><button class="main" data-t="take"></button></div></div>
-<div id="rest" class="over" hidden><div class="panel box"><h2 data-t="paused"></h2><div id="have"></div><button id="back" class="main" data-t="keep"></button><div id="notes" class="book"></div><button id="book" class="plain"></button><button id="quit" class="plain" data-t="quit"></button></div></div>
+<div id="rest" class="over" hidden><div class="panel box"><h2 data-t="paused"></h2><div id="have"></div><button id="back" class="main" data-t="keep"></button><div class="pair"><button class="sq tune"></button><button class="sq sound"></button></div><div id="notes" class="book"></div><button id="book" class="plain"></button><button id="quit" class="plain" data-t="quit"></button></div></div>
 <div id="end" class="over" hidden><div class="panel box"><h2></h2><p id="why"></p><p id="best"></p><div id="score"></div><button id="twice" class="roll plain film" hidden></button><p id="next"></p><div class="row"><button class="plain gear"></button><button id="again" class="main"></button><button id="home" class="plain" data-t="home"></button></div></div></div>
 
-<script src="sim.js?v=7bd9e70f"></script>
-<script src="art.js?v=def8c6ba"></script>
-<script src="lang.js?v=53db46d3"></script>
+<script src="sim.js?v=97def1ea"></script>
+<script src="art.js?v=b2110f80"></script>
+<script src="lang.js?v=8bfed9c5"></script>
+<script src="songs.js?v=a324e5a4"></script>
+<script src="music.js?v=3fff8984"></script>
 <script src="tour.js?v=fd0b3a61"></script>
-<script src="game.js?v=2164654b"></script>
+<script src="game.js?v=4ecb1b67"></script>
 <script src="lessons.js?v=072b63dd"></script>
 </body>
 </html>

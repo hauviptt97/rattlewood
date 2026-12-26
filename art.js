@@ -63,6 +63,7 @@ const ART = (() => {
     gretel: { legs: [4, 7, 'h'], rows: ['.....ii.....', '...iiiiii...', '..iiiiiiii..', '..yyyyyyyy..', '..yttyytty..', '..iddddddi..', '..id0dd0di..', '..eddddddi..', '..aaffffaa..', '.aaffffffaa.', '.daffiiffad.', '...ffffff...', '...gggggg...'] },
     moss: { legs: [4, 8, 'p'], rows: ['......pppp..', '.....pppppp.', '.....pp0pp0.', '.....pppppp.', '..ggg.oooo..', '.gffcgoooop.', 'gfccffgooopp', 'gfcffcgooop.', 'gffcffgooop.', '.gfffgpooop.', '..ggg.pppp..'] },
     nyx: { legs: [4, 7, 'z'], rows: ['..C......C..', '..CC....CC..', '..CCCCCCCC..', '..CCCCCCCC..', '..CddddddC..', '..Cd0dd0dC..', '..CddddddC..', '..CCddddCC..', '..BBCCCCBB..', '.BBBBiiBBBB.', '.dBBBBBBBBd.', '..BBBBBBBB..', '..CBBBBBBC..'] },
+    vesper: { legs: [4, 7, 'g'], rows: ['...i.ii.i...', '.l.iiiiii.l.', '.lljjjjjjll.', '.ljjjjjjjjl.', '..jjjjjjjj..', '..jjj0jj0j..', '..jWWWWWWj..', '...WWWW0WW..', '..aaCiiCaa..', '.CCCCiiCCCCj', '.jCCCCCCCCjj', '..CCCCCCCCjW', '..DCiiiiCDW.'] },
   };
   // ---------- monsters ----------
   const MON = {
