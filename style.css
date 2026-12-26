@@ -11,11 +11,12 @@
 @font-face { font-family: "RW tr"; src: url(fonts/tr.woff2) format("woff2"); }
 @font-face { font-family: "RW ru"; src: url(fonts/ru.woff2) format("woff2"); }
 @font-face { font-family: "RW names"; src: url(fonts/names.woff2) format("woff2"); }
+:root { --vh: 1vh; --vm: 1vmin; } @supports (height: 1dvh) { :root { --vh: 1dvh; --vm: 1dvmin; } } /* a phone browser counts 1vh with its address bar hidden, so 100vh runs off the screen */
 :root { --z: 1; --font: "Jersey 10"; }
 /* the pixel font of the other languages has wider letters and thinner lines */
 :root:lang(vi) { --font: "RW vi"; --z: .96; } :root:lang(es) { --font: "RW es"; --z: .92; } :root:lang(pt) { --font: "RW pt"; --z: .92; } :root:lang(fr) { --font: "RW fr"; --z: .92; } :root:lang(de) { --font: "RW de"; --z: .9; } :root:lang(tr) { --font: "RW tr"; --z: .92; } :root:lang(ru) { --font: "RW ru"; --z: .9; } :root:lang(zh) { --font: "RW zh"; --z: .9; } :root:lang(ja) { --font: "RW ja"; --z: .84; } :root:lang(ko) { --font: "RW ko"; --z: .9; }
 :root:not(:lang(en)) :is(b, button, h2, h3, #clock, #say, #boss span) { -webkit-text-stroke: .035em currentColor; paint-order: stroke fill; }
-:root { --ink: #1a1522; --bone: #f6eedb; --tan: #cfba92; --mud: #8d745a; --wood: #6b3f36; --gold: #fbdc6a; --fire: #e0603a; --ember: #b0303f; --leaf: #4c8544; --u: 3px; --t: calc(clamp(17px, 2.5vmin, 25px) * var(--z)); }
+:root { --ink: #1a1522; --bone: #f6eedb; --tan: #cfba92; --mud: #8d745a; --wood: #6b3f36; --gold: #fbdc6a; --fire: #e0603a; --ember: #b0303f; --leaf: #4c8544; --u: 3px; --t: calc(clamp(17px, calc(2.5 * var(--vm)), 25px) * var(--z)); }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; background: #0d1a24; overscroll-behavior: none; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
 body { font: var(--t)/1.12 var(--font), "Trebuchet MS", sans-serif; color: var(--ink); }
@@ -64,9 +65,9 @@ button:focus-visible { outline: var(--u) solid var(--gold); outline-offset: var(
 #stick i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(246, 238, 219, .75); }
 
 /* ---- home ---- */
-#title { position: fixed; left: 0; width: 38vw; top: 5vh; text-align: center; font-size: min(8.2vw, 17vh); line-height: .8; color: var(--gold); pointer-events: none; letter-spacing: -.01em; text-shadow: 0 .045em #c2542f, 0 .09em #c2542f, .035em 0 var(--ink), -.035em 0 var(--ink), 0 -.035em var(--ink), .035em .1em var(--ink), -.035em .1em var(--ink), 0 .14em var(--ink); }
-#camp { position: fixed; right: 2.4vw; top: 50%; transform: translateY(-50%); width: 58vw; max-width: 980px; max-height: 94vh; display: flex; flex-direction: column; padding: calc(var(--t) * .7); gap: calc(var(--t) * .6); }
-#body { position: relative; min-height: min(50vh, calc(var(--t) * 17.8)); display: grid; } .off { visibility: hidden; }
+#title { position: fixed; left: 0; width: 38vw; top: calc(5 * var(--vh)); text-align: center; font-size: min(8.2vw, calc(17 * var(--vh))); line-height: .8; color: var(--gold); pointer-events: none; letter-spacing: -.01em; text-shadow: 0 .045em #c2542f, 0 .09em #c2542f, .035em 0 var(--ink), -.035em 0 var(--ink), 0 -.035em var(--ink), .035em .1em var(--ink), -.035em .1em var(--ink), 0 .14em var(--ink); }
+#camp { position: fixed; right: 2.4vw; top: 50%; transform: translateY(-50%); width: 58vw; max-width: 980px; max-height: calc(94 * var(--vh)); display: flex; flex-direction: column; padding: calc(var(--t) * .7); gap: calc(var(--t) * .6); }
+#body { position: relative; min-height: min(calc(50 * var(--vh)), calc(var(--t) * 17.8)); display: grid; } .off { visibility: hidden; }
 .tabs { display: flex; gap: .7em; align-items: center; }
 .tabs button { font-size: calc(var(--t) * 1.2); background: var(--tan); padding: .28em .8em .34em; } .tabs button[aria-selected=true] { background: var(--ink); color: var(--gold); }
 #bank { margin-left: auto; font-size: calc(var(--t) * 1.35); }
@@ -109,7 +110,7 @@ button:focus-visible { outline: var(--u) solid var(--gold); outline-offset: var(
 .mix { display: grid; gap: .4em; } .mix > div { background: #e6d6b2; padding: .3em .5em; } .mix > .ok { background: #f3df9a; } .mix > div > small { display: block; margin-top: .35em; text-align: center; color: var(--wood); font-size: calc(var(--t) * .92); }
 .sum { display: grid; grid-template-columns: 1fr auto 1fr auto 1.15fr; align-items: center; text-align: center; gap: .3em; line-height: 1; } .sum i { font-style: normal; display: grid; justify-items: center; gap: .15em; } .sum em, #loot em { font-style: normal; font-size: 1.3em; color: var(--mud); } .sum .no { color: var(--mud); } .sum .no b { font-size: calc(var(--t) * 1.7); } .sum .got { color: var(--ember); } .sum u { text-decoration: none; color: #fff; background: #a8651f; padding: 0 .35em .08em; white-space: nowrap; }
 .row2 { display: flex; gap: .6em; align-items: center; } .row2 img { width: 34px; height: 34px; object-fit: contain; } .row2 b { font-size: calc(var(--t) * 1.15); }
-#notes { display: none; width: 100%; max-height: 62vh; } .reading #notes { display: block; } .reading > h2 { display: none; } .reading #have, .reading #back, .reading #quit { display: none; }
+#notes { display: none; width: 100%; max-height: calc(62 * var(--vh)); } .reading #notes { display: block; } .reading > h2 { display: none; } .reading #have, .reading #back, .reading #quit { display: none; }
 
 /* goals: the daily chest, tasks, trophies, stars */
 #goals { position: absolute; inset: 0; padding: var(--u); } #goals h3 { margin: .7em 0 .3em; } #goals h3:first-child { margin-top: 0; } #goals p { margin: 0 0 .5em; }
@@ -148,9 +149,9 @@ button:focus-visible { outline: var(--u) solid var(--gold); outline-offset: var(
 
 /* tall screens: the hero fights above, the panel sits below */
 @media (max-aspect-ratio: 999/1000) {
-  :root { --t: calc(clamp(16px, min(4.6vw, 2.5vh), 27px) * var(--z)); }
-  #title { width: 100vw; top: 3vh; font-size: min(17vw, 10vh); } #title br { display: none; }
-  #camp { left: 50%; right: auto; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: calc(100vw - 22px); max-width: 640px; max-height: 80vh; }
+  :root { --t: calc(clamp(16px, min(4.6vw, calc(2.5 * var(--vh))), 27px) * var(--z)); }
+  #title { width: 100vw; top: calc(3 * var(--vh)); font-size: min(17vw, calc(10 * var(--vh))); } #title br { display: none; }
+  #camp { left: 50%; right: auto; top: auto; bottom: calc(10px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: calc(100vw - 22px); max-width: 640px; max-height: calc(80 * var(--vh)); }
   #heroes { grid-template-columns: 1fr; } #grid { grid-template-columns: repeat(7, minmax(0, 1fr)); } #who { gap: .3em; } #go { display: grid; grid-template-columns: auto 1fr; align-items: stretch; gap: .75em; } #place { grid-column: 1 / 3; } #play { min-width: 0; } .buying #play { grid-column: 1 / 3; } .gear { padding-inline: .6em; } .gear b { white-space: nowrap; }
   #shop { grid-template-columns: minmax(0, 1fr); } #body { min-height: 0; } #tools { right: 0; bottom: 100%; margin: 0 0 calc(var(--u) * 3 + 2px); flex-direction: row; align-items: center; } #langs { bottom: auto; top: calc(100% + 8px); } #play.long { min-width: 0; }
   #cards { flex-direction: column; width: 100%; align-items: center; gap: calc(var(--t) * .7); } .slot { flex-direction: row; align-items: stretch; width: min(94vw, max(500px, calc(var(--t) * 30))); gap: calc(var(--u) * 3); } .slot .card { flex: 1 1 0; } .roll { flex: none; flex-direction: column; justify-content: center; width: 3.6em; padding: .3em .1em; text-align: center; font-size: calc(var(--t) * .95); } .roll svg { width: 1.6em; height: 1.6em; } .gets { gap: .14em; } .gets svg { width: 1.1em; height: 1.1em; } .gets i { border-width: .26em; border-right-width: 0; } #cards.four .card, .card { width: auto; min-width: 0; display: grid; grid-template-columns: auto 1fr auto; text-align: left; gap: .1em .5em; padding: .6em; } :root:lang(ru) .slot .roll { width: 4.2em; } :root:lang(de) .slot .roll { width: 4.4em; } .card img.pic { grid-row: 1 / 4; align-self: center; } .card p, .card .hints { grid-column: 2 / 4; min-height: 0; margin: 0; } .card b { align-self: center; }
@@ -177,13 +178,13 @@ button:focus-visible { outline: var(--u) solid var(--gold); outline-offset: var(
 @media (max-height: 300px) and (min-aspect-ratio: 1/1) { .card .pair.two { display: none; } #who { gap: .15em; } #gun { padding-block: .15em; } }
 @media (max-height: 420px) and (min-aspect-ratio: 1/1) { #langs { grid-template-columns: repeat(3, auto); } #langs button { padding: .4em .7em .45em; } :root:is(:lang(es), :lang(pt), :lang(fr), :lang(de), :lang(tr), :lang(ru)) #hard button { gap: .2em; font-size: calc(var(--t) * .92); } }
 /* nearly square windows: the width runs out before the height does */
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5) and (min-height: 421px) { :root { --t: calc(clamp(13.5px, min(2vw, 2.5vmin), 25px) * var(--z)); } #camp { width: 66vw; right: 1.6vw; } #title { width: 32vw; font-size: 6.9vw; } #boss { width: 36vw; } }
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5) and (min-height: 421px) { :root { --t: calc(clamp(13.5px, min(2vw, calc(2.5 * var(--vm))), 25px) * var(--z)); } #camp { width: 66vw; right: 1.6vw; } #title { width: 32vw; font-size: 6.9vw; } #boss { width: 36vw; } }
 @media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 7/5) and (min-height: 421px) and (max-height: 620px) { .stats { display: none; } #who p.q { display: none; } }
 @media (max-height: 470px) and (min-aspect-ratio: 1/1) { .tabs { gap: .4em; } .tabs button { padding-inline: .5em; } }
-@media (min-width: 500px) and (max-aspect-ratio: 999/1000) and (max-height: 1200px) { :root { --t: calc(clamp(15px, 2.05vh, 23px) * var(--z)); } #title { top: 1.6vh; font-size: min(13vw, 8.6vh); } #camp { max-height: 79vh; gap: 9px; } }
-@media (max-height: 372px) and (min-aspect-ratio: 1/1) { :root { --t: calc(14px * var(--z)); } #camp { gap: 6px; padding: 7px 9px; } #title { top: 2vh; font-size: 6.4vw; } #tools { gap: 4px; } .over { gap: 4px; } .card { padding: 5px 7px; gap: 2px; } .over > h2 { font-size: calc(var(--t) * 1.8); } #where { gap: 4px; } #land { min-height: 30px; } #chest .box { padding: 6px 16px; gap: 4px; } #chest .box h2 { font-size: calc(var(--t) * 1.9); } }
-@media (max-width: 499px) and (max-height: 599px) and (max-aspect-ratio: 999/1000) { :root { --t: calc(14px * var(--z)); } #title { top: 1.2vh; font-size: min(12vw, 7.6vh); } #camp { gap: 6px; padding: 8px; max-height: 84vh; } #who { gap: .2em; } #who p.q { display: none; } #where { gap: 5px; } #land { min-height: 40px; } .over { gap: 7px; } #cards { gap: 7px; } .card { padding: .4em .6em; } }
-@media (max-width: 499px) and (max-height: 519px) and (max-aspect-ratio: 999/1000) { #title, #level.four > h2 { display: none; } #camp { max-height: 88vh; } }
+@media (min-width: 500px) and (max-aspect-ratio: 999/1000) and (max-height: 1200px) { :root { --t: calc(clamp(15px, calc(2.05 * var(--vh)), 23px) * var(--z)); } #title { top: calc(1.6 * var(--vh)); font-size: min(13vw, calc(8.6 * var(--vh))); } #camp { max-height: calc(79 * var(--vh)); gap: 9px; } }
+@media (max-height: 372px) and (min-aspect-ratio: 1/1) { :root { --t: calc(14px * var(--z)); } #camp { gap: 6px; padding: 7px 9px; } #title { top: calc(2 * var(--vh)); font-size: 6.4vw; } #tools { gap: 4px; } .over { gap: 4px; } .card { padding: 5px 7px; gap: 2px; } .over > h2 { font-size: calc(var(--t) * 1.8); } #where { gap: 4px; } #land { min-height: 30px; } #chest .box { padding: 6px 16px; gap: 4px; } #chest .box h2 { font-size: calc(var(--t) * 1.9); } }
+@media (max-width: 499px) and (max-height: 599px) and (max-aspect-ratio: 999/1000) { :root { --t: calc(14px * var(--z)); } #title { top: calc(1.2 * var(--vh)); font-size: min(12vw, calc(7.6 * var(--vh))); } #camp { gap: 6px; padding: 8px; max-height: calc(84 * var(--vh)); } #who { gap: .2em; } #who p.q { display: none; } #where { gap: 5px; } #land { min-height: 40px; } .over { gap: 7px; } #cards { gap: 7px; } .card { padding: .4em .6em; } }
+@media (max-width: 499px) and (max-height: 519px) and (max-aspect-ratio: 999/1000) { #title, #level.four > h2 { display: none; } #camp { max-height: calc(88 * var(--vh)); } }
 #fast { position: absolute; left: calc(var(--u) * 4); top: calc(var(--t) * 1.08 + var(--u) * 9 + var(--k) * 32px); font: calc(var(--t) * 1.15)/1 var(--font), sans-serif; } [data-page=level] #fast { visibility: hidden; } #fast[data-v="2"] { background: var(--gold); } #fast[data-v="3"] { background: var(--fire); color: #fff; } #boost [data-pace] { min-width: 4em; padding: .45em 1em .5em; font-size: calc(var(--t) * 1.2); } #x3 { flex-direction: row; width: auto; font-size: calc(var(--t) * 1.1); padding: .6em 1em .7em; }
 body:not([data-page=play]) #dash { visibility: hidden; }
 @media (max-width: 350px) and (max-aspect-ratio: 999/1000) { .four { gap: 5px; } .four .card { padding: .2em .5em; } .four .card .pair.two { display: none; } }
@@ -215,3 +216,5 @@ body:not([data-page=play]) #dash { visibility: hidden; }
 @media (max-width: 499px) and (max-height: 660px) and (max-aspect-ratio: 999/1000) { #heroes:has(#grid button:nth-child(15)) #who p.q { display: none; } } /* three rows of heroes: the joke gives way */
 /* a folded phone, 280 px wide: the row above the heroes has to fit */
 @media (max-width: 310px) and (max-aspect-ratio: 999/1000) { .tabs { gap: .25em; } .tabs button { padding-inline: .3em; font-size: calc(var(--t) * 1.06); } #tools { gap: 4px; } }
+@media (max-height: 319px) and (min-aspect-ratio: 1/1) { #camp { max-height: calc(100 * var(--vh) - 12px); } #body { min-height: 0; grid-template-rows: minmax(0, 1fr); } #heroes { overflow-y: auto; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--mud) transparent; } #grid { align-self: start; } #who { position: sticky; top: 0; align-self: start; } #gun { margin-top: .3em; } } /* a phone held sideways in a browser: the heroes slide, Play stays in sight */
+@media (max-height: 420px) and (min-aspect-ratio: 1/1) { #tools .sq, #rest .sq { min-width: 30px; min-height: 30px; } } /* Japanese type is small here: the sound buttons keep a thumb size */
