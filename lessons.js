@@ -9,7 +9,7 @@ TOUR = (() => {
       { k: () => touch() ? 'u_run' : 'u_runkey', at: field, sway: true, wait: .7, set: () => { x0 = st.x; y0 = st.y; }, hand: () => [innerWidth * (V.tall ? .5 : .7), innerHeight * .68], done: () => Math.hypot(st.x - x0, st.y - y0) > 45 },
       { k: 'u_clock', at: '#clock', wait: 2.2 },
       { k: 'u_gems', at: '#xp', here: () => play() && st.gems.length > 1, wait: .4 },
-      { k: 'u_dash', at: '#dash', here: () => play() && st.dashCd <= 0 && st.t > 14, done: () => st.dashCd > 0 }] },
+      { k: () => touch() ? 'u_dash' : 'u_dashkey', at: () => touch() ? '#dash' : [innerWidth / 2 - innerHeight * .34, innerHeight * .15, innerHeight * .68, innerHeight * .6], get hand() { return touch() ? undefined : false; }, here: () => play() && st.dashCd <= 0 && st.t > 14, done: () => st.dashCd > 0 }] },
     cards: { here: () => mode === 'level', gone: () => save.runs > 2, steps: [{ k: 'u_cards', at: () => innerHeight < 500 ? '#cards [data-i="0"]' : '#cards', wait: .35, on: 'u_play' }] },
     back: { here: () => home() && save.runs > 0, gone: () => save.runs > 5, steps: [
       { k: 'u_shop', at: '.tabs [data-tab=shop]', wait: .5, done: () => tab === 'shop' },
