@@ -2,7 +2,7 @@
 // This file is the same in all the games (test/shell.py compares them). What is taught stands in lessons.js.
 'use strict';
 const Tour = o => { // o: T words, mem what has been seen { off, again, seen }, keep saves, busy hides everything, tap a sound, hand a picture, lessons { name: { here, gone, steps } }
-  // a step: k word or function, at selector(s) or function giving [x, y, w, h]; can + done: the player does it, otherwise there is a "Next"; skip, set, pic, on (word on the button), hand, sway, drag (from, to), wait, open (the lit part can be touched), under (words below it if they fit)
+  // a step: k word or function, at selector(s) or function giving [x, y, w, h]; can + done: the player does it, otherwise there is a "Next"; skip, set, pic, on (word on the button), hand, sway, drag (from, to), wait, open (the lit part can be touched), leave (it can be touched, and a touch there ends the step), under (words below it if they fit)
   const el = document.createElement('div'), pos = {}; let cur = '', step = null, does = false, since = 0, look = '', live = false, then = 0;
   el.id = 'tour'; el.hidden = true; el.innerHTML = '<i></i><i></i><i></i><i></i><u></u><b></b><div class="say" role="dialog"><p></p><div class="pic"></div><div class="feet"><button class="skip"></button><span></span><button class="on"></button></div></div>'; document.body.append(el);
   const dark = [...el.querySelectorAll('i')], ring = el.querySelector('u'), hand = el.querySelector('b'), say = el.querySelector('.say'), [words, pic, feet] = say.children, [skip, count, on] = feet.children, px = (e, x, y, w, h) => { e.style.left = x + 'px'; e.style.top = y + 'px'; if (w !== undefined) { e.style.width = Math.max(0, w) + 'px'; e.style.height = Math.max(0, h) + 'px'; } };
@@ -30,7 +30,7 @@ const Tour = o => { // o: T words, mem what has been seen { off, again, seen }, 
     px(say, Math.round(x), Math.round(Math.max(em * .3, Math.min(H - h - em * .5, y)))); hand.hidden = !does || step.hand === false || !r; if (!hand.hidden) { const [q, to] = step.drag ? step.drag() : [typeof step.hand === 'function' ? step.hand() : [r[0] + r[2] / 2, r[1] + r[3] * .55]]; hand.className = step.drag ? 'drag' : step.sway ? 'sway' : ''; if (to) { hand.style.setProperty('--x', to[0] - q[0] + 'px'); hand.style.setProperty('--y', to[1] - q[1] + 'px'); } px(hand, q[0] - 8, q[1]); }
   }
   function fill(n, i) {
-    const s = step, S = o.lessons[n].steps, k = typeof s.k === 'function' ? s.k(does) : s.k; el.classList.toggle('does', does || !!s.open); words.textContent = o.T(k, s.with?.()); pic.innerHTML = s.pic ? s.pic() : ''; pic.hidden = !s.pic; skip.textContent = o.T('skipAll'); on.textContent = o.T(s.on || 'u_next'); on.hidden = does; count.textContent = S.length > 1 ? i + 1 + '/' + S.length : ''; if (!hand.innerHTML) hand.innerHTML = o.hand();
+    const s = step, S = o.lessons[n].steps, k = typeof s.k === 'function' ? s.k(does) : s.k; el.classList.toggle('does', does || !!s.open || !!s.leave); words.textContent = o.T(k, s.with?.()); pic.innerHTML = s.pic ? s.pic() : ''; pic.hidden = !s.pic; skip.textContent = o.T('skipAll'); on.textContent = o.T(s.on || 'u_next'); on.hidden = does; count.textContent = S.length > 1 ? i + 1 + '/' + S.length : ''; if (!hand.innerHTML) hand.innerHTML = o.hand();
   }
   function tick(now) { // many times a second; true while a step is on the screen
     if (now - then < 70) return live; then = now; const f = find(); if (!f) return off(); const key = f.join('.');
@@ -39,9 +39,9 @@ const Tour = o => { // o: T words, mem what has been seen { off, again, seen }, 
   }
   const next = () => { if (!live || does) return; const [n, i] = cur.split('.'); pos[n] = +i + 1; if (pos[n] >= o.lessons[n].steps.length) over(n); then = 0; }, quit = () => { o.mem.off = true; o.mem.again = false; off(); o.keep(); };
   const again = names => { const all = Object.keys(o.lessons); for (const n of all) if (!names || names.includes(n)) { delete o.mem.seen[n]; pos[n] = 0; } else if (o.mem.off) o.mem.seen[n] = 1; o.mem.off = false; o.mem.again = true; cur = ''; then = 0; o.keep(); }; // to read it once more
-  on.addEventListener('click', () => { o.tap(); next(); }); skip.addEventListener('click', () => { o.tap(); quit(); });
+  addEventListener('click', e => { if (live && step.leave && !el.contains(e.target)) next(); }, true); on.addEventListener('click', () => { o.tap(); next(); }); skip.addEventListener('click', () => { o.tap(); quit(); });
   for (const k of ['pointerdown', 'pointerup', 'click', 'contextmenu']) el.addEventListener(k, e => { if (k !== 'pointerup') e.stopPropagation(); }); addEventListener('resize', () => { place.at = ''; });
-  addEventListener('keydown', e => { if (!live) return; const k = e.key; if (k === 'Escape') { if (!e.repeat) quit(); } else if (does) return; else if ((k === 'Enter' || k === ' ') && !e.repeat) { o.tap(); next(); } e.preventDefault(); e.stopImmediatePropagation(); }, true);
+  addEventListener('keydown', e => { if (!live) return; const k = e.key; if (k === 'Escape') { if (!e.repeat) quit(); } else if (does) return; else if (step.leave && /^[1-9]$/.test(k)) return next(); else if ((k === 'Enter' || k === ' ') && !e.repeat) { o.tap(); next(); } e.preventDefault(); e.stopImmediatePropagation(); }, true);
   return { tick, next, quit, again, get on() { return live; }, get still() { return live && !does; }, get now() { return live ? cur : ''; }, get does() { return does; } }; // still: the game waits while there is something to read
 };
 Tour.read = r => ({ off: r?.off === true, again: false, seen: Object.fromEntries(Object.keys(Object(r?.seen)).filter(k => /^[a-z]{1,12}$/.test(k)).map(k => [k, 1])) }); // from a saved game, whatever it may hold

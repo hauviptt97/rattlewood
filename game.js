@@ -202,6 +202,9 @@ function draw() {
   for (const q of st.gems) if (on(q.x, q.y, 6)) sprite(S[q.v < 3 ? 'gem1' : q.v < 10 ? 'gem2' : 'gem3'], 0, 0, X(q.x), Y(q.y) + 3 + (q.go ? 0 : Math.round(Math.sin(clock * 4 + q.x) * .7)));
   for (const o of st.items) if (o.k !== 'pot' && o.k !== 'chest' && on(o.x, o.y, 10)) { const coin = o.k === 'coin', hop = coin ? 0 : Math.round(Math.abs(Math.sin(clock * 3.4 + o.x)) * 3); if (!coin) { shadow(X(o.x), Y(o.y) + 6, 6); ring(X(o.x), Y(o.y), 12 + Math.sin(clock * 5) * 1.5, o.k === 'star' ? ['#fbdc6a', '#efa9c6', '#8dcbe8'][Math.floor(clock * 8) % 3] : '#fbdc6a', 1, .8); } if (o.k === 'star') for (let i = 0; i < 4; i++) { const a = clock * 2.2 + i * TAU / 4, r = 10 + Math.sin(clock * 7 + i * 2) * 4; g.fillStyle = i & 1 ? '#ffffff' : '#fbdc6a'; g.fillRect(Math.round(X(o.x) + Math.cos(a) * r), Math.round(Y(o.y) + Math.sin(a) * r * .8), 2, 2); } sprite(S[o.k], o.k === 'star' ? Math.floor(clock * 9) : 0, 0, X(o.x), Y(o.y) + (coin ? 4 : 5) - hop); }
 
+  const body = (x, y) => { if (!(st.inv > 0 && st.dash <= 0 && !st.over && Math.floor(clock * 18) & 1)) sprite(S['h_' + st.hero], st.moving ? Math.floor(st.move * 9) % 4 : 0, st.fx < 0, x, y, red > .8); };
+  const bar = (x, y) => { const w = 18, a = Math.round(x - w / 2), b = Math.round(y + 3); g.fillStyle = ART.INK; g.fillRect(a - 1, b - 1, w + 2, 5); g.fillStyle = '#6c1f3a'; g.fillRect(a, b, w, 2); g.fillStyle = st.hp < st.max * .3 ? '#ff7a5a' : '#86ba4c'; g.fillRect(a, b, Math.ceil(w * st.hp / st.max), 2); g.fillStyle = st.dashCd > 0 ? '#525770' : '#8dcbe8'; g.fillRect(a, b + 2, Math.round(w * (1 - Math.max(0, st.dashCd) / 2.4)), 1); if (st.star > 0) { g.fillStyle = ART.INK; g.fillRect(a - 1, b + 4, w + 2, 4); g.fillStyle = '#fbdc6a'; g.fillRect(a, b + 5, Math.ceil(w * st.star / 7), 2); } };
+
   // standing up, back to front
   const list = [];
   for (let j = Math.floor(camY / SIM.CELL) - 1; j <= Math.floor((camY + V.h + 44) / SIM.CELL); j++) for (let i = Math.floor((camX - 20) / SIM.CELL); i <= Math.floor((camX + V.w + 20) / SIM.CELL); i++) { const p = SIM.prop(st, (i + .5) * SIM.CELL, (j + .5) * SIM.CELL); if (p) list.push([p.y + 3, 0, p]); }
@@ -225,8 +228,8 @@ function draw() {
       if (e.elite) { const w = 22, x = Math.round(X(e.x) - w / 2), y = Math.round(Y(foot) + 3); g.fillStyle = ART.INK; g.fillRect(x - 1, y - 1, w + 2, 4); g.fillStyle = C.l; g.fillRect(x, y, Math.ceil(w * e.hp / e.max), 2); }
     } else {
       const x = X(st.x), y = Y(st.y) + 7, star = st.star > 0 && (st.star > 1.6 || Math.floor(clock * 12) & 1); shadow(x, y, 6); if (star) { disc(x, y - 9, 15 + Math.sin(clock * 16) * 2, '#fbdc6a', .3); for (let i = 0; i < 6; i++) { const a = clock * 5 + i * TAU / 6, r = 14 + Math.sin(clock * 11 + i) * 3; g.fillStyle = ['#fbdc6a', '#ffffff', '#efa9c6'][i % 3]; g.fillRect(Math.round(x + Math.cos(a) * r), Math.round(y - 9 + Math.sin(a) * r * .8), 2, 2); } }
-      if (!(st.inv > 0 && st.dash <= 0 && !st.over && Math.floor(clock * 18) & 1)) sprite(S['h_' + st.hero], st.moving ? Math.floor(st.move * 9) % 4 : 0, st.fx < 0, x, y, red > .8); if (star) { const h = S['h_' + st.hero]; g.drawImage(glow((st.fx < 0 ? h.fl : h.f)[st.moving ? Math.floor(st.move * 9) % 4 : 0], Math.floor(clock * 14) % 4), Math.round(x - h.w / 2), Math.round(y - h.h)); }
-      if (!st.demo) { const w = 18, a = Math.round(x - w / 2), b = Math.round(y + 3); g.fillStyle = ART.INK; g.fillRect(a - 1, b - 1, w + 2, 5); g.fillStyle = '#6c1f3a'; g.fillRect(a, b, w, 2); g.fillStyle = st.hp < st.max * .3 ? '#ff7a5a' : '#86ba4c'; g.fillRect(a, b, Math.ceil(w * st.hp / st.max), 2); g.fillStyle = st.dashCd > 0 ? '#525770' : '#8dcbe8'; g.fillRect(a, b + 2, Math.round(w * (1 - Math.max(0, st.dashCd) / 2.4)), 1); if (st.star > 0) { g.fillStyle = ART.INK; g.fillRect(a - 1, b + 4, w + 2, 4); g.fillStyle = '#fbdc6a'; g.fillRect(a, b + 5, Math.ceil(w * st.star / 7), 2); } }
+      body(x, y); if (star) { const h = S['h_' + st.hero]; g.drawImage(glow((st.fx < 0 ? h.fl : h.f)[st.moving ? Math.floor(st.move * 9) % 4 : 0], Math.floor(clock * 14) % 4), Math.round(x - h.w / 2), Math.round(y - h.h)); }
+      if (!st.demo) bar(x, y);
     }
   }
 
@@ -260,6 +263,9 @@ function draw() {
     else if (m.kind === 'up') { ring(px0, py0, 10 + k * 34, '#fbdc6a', 2, 1 - k); ring(px0, py0, 4 + k * 24, '#ffffff', 1, 1 - k); }
   }
   for (const b of fx.bits) { g.fillStyle = b.c; g.fillRect(Math.round(X(b.x)), Math.round(Y(b.y)), b.s, b.s); }
+  if (!st.over && !st.demo) { // the same goes for the hero's own weapons: late in a run they lie over each other and hide everything in the middle
+    const near = (x, y, r) => Math.hypot(x - st.x, y - st.y) < r + 9; if (st.shots.some(s => near(s.x, s.y, s.r || 6)) || fx.marks.some(m => m.kind === 'beam' || m.r && m.x !== undefined && near(m.x, m.y, m.r)) || fx.marks.length > 2) { const x = X(st.x), y = Y(st.y) + 7; body(x, y); bar(x, y); }
+  }
   for (const [x, y, w] of rocks) { const h = Math.max(0, w) * 150, s = S.stone; if (h < 170) sprite(s, 0, 0, x + h * .22, y - h + 5); }
   air(); if (hz('wind') && !st.demo && st.wind !== undefined) { const c = Math.cos(st.wind), z = Math.sin(st.wind); fx.weather.forEach((w, i) => { if (i % 2) return; const q = clock * 190 * w.v, u = ((w.x + c * q - st.x) % V.w + V.w) % V.w, v = ((w.y + z * q - st.y) % V.h + V.h) % V.h; beam(u, v, st.wind, 10 + w.v * 12, 1, '#f6eedb', .3); }); }
   if (!V.dark || V.darkFor !== st.area) shade(); g.drawImage(V.dark, 0, 0);
@@ -347,7 +353,7 @@ function goals() {
 }
 function earn(n) { save.coins += n; persist(); sfx.coin(); page(); }
 function claim(k) {
-  today(); const i = +k.slice(4), c = k.startsWith('task') && chores()[i], u = k.startsWith('cup') && cups().find(q => q.k === k.slice(3)), take = x => { if (!giftDue()) return; const n = giftPay(save.gift.n) * x; save.gift.n++; save.gift.on = save.day.on; earn(n); };
+  const day = save.day.on; today(); if (save.day.on !== day) return page(); /* a new day began while the page was open */ const i = +k.slice(4), c = k.startsWith('task') && chores()[i], u = k.startsWith('cup') && cups().find(q => q.k === k.slice(3)), take = x => { if (!giftDue()) return; const n = giftPay(save.gift.n) * x; save.gift.n++; save.gift.on = save.day.on; earn(n); };
   if (k === 'gift') take(1); else if (k === 'gift2') { if (giftDue() && hasAd()) video(paid => { camp(); if (paid) take(2); }, 'back'); }
   else if (c && !c.paid && c.have >= c.n) { save.day.paid |= 1 << i; earn(c.pay); } else if (u && !u.full && u.have >= u.n) { save.cup[u.k]++; earn(u.pay); }
   else if (k === 'night') { const t = tonight(); save.runs++; save.hero = save.own.includes(look) ? look : save.hero; persist(); begin(fresh(save.hero, { mode: 'map', area: t.area, map: t.map, diff: t.diff, extra: t.extra })); st.night = t; }
