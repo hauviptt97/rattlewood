@@ -315,7 +315,7 @@ function page() {
 }
 let pack = false; // the fourth card, chosen for the next run only and paid when that run starts
 const fareNow = () => { const s = spot(); return SIM.fare('slot', s.area * MAPS + s.map); };
-function gears() { const c = fareNow(); if (save.coins < c) pack = false; for (const b of document.querySelectorAll('.gear')) { b.disabled = save.coins < c; b.setAttribute('aria-pressed', pack); b.title = T('slotSay'); b.innerHTML = `${px('slot', 2)}<span><b>${T('slot')}</b><small>${pack ? SVG.done + T('slotOn') : px('coin', 1.6) + c}</small></span>`; } $('#tip').textContent = T('slot') + (/zh|ja/.test(TX.code) ? ':' : ': ') + T('slotSay'); $('#tip').hidden = !pack || tab === 'where'; }
+function gears() { const c = fareNow(); if (save.coins < c) pack = false; for (const b of document.querySelectorAll('.gear')) { b.disabled = save.coins < c; b.setAttribute('aria-pressed', pack); b.title = T('slotSay'); b.innerHTML = `${px('slot', 2)}<span><b>${T('slot')}</b><small>${pack ? SVG.done + T('slotOn') : px('coin', 1.6) + c}</small></span>`; } $('#tip').textContent = T('slot') + (/zh|ja/.test(TX.code) ? ':' : ': ') + T('slotSay'); $('#tip').hidden = !pack || tab !== 'heroes'; }
 function start(hero) { let gear = {}; if (pack && save.coins >= fareNow()) { save.coins -= fareNow(); gear = { slot: 1 }; } pack = false; save.runs++; persist(); begin(fresh(hero, { ...spot(), gear })); }
 function where() { // which way to play, how hard, and where
   const d = save.diff, endless = save.mode === 'endless', open = endless ? view <= reach() : view * MAPS <= save.prog[d], A = AREAS[view];
@@ -431,7 +431,7 @@ function finish(gaveUp) {
   if (!st.paid) { save.coins += coins; const D = save.day; save.sum.kill += st.kills; save.sum.boss += st.downs || 0; save.xp[st.hero] += st.kills; D.kill += st.kills; D.boss += st.downs || 0; D.win += win ? 1 : 0; D.coin += Math.round(st.coins); D.evo += st.evos || 0; D.lv = Math.max(D.lv, st.lv); } st.paid = true; st.last = coins; save.bank = 0;
   const record = st.endless && st.t > save.long[d]; if (record) save.long[d] = Math.floor(st.t); if (first) { save.prog[d] = m + 1; } if (win && !st.night) save.at[d] = Math.min(ALL - 1, m + 1); persist();
   if (win) tell('happytime'); mode = 'end'; const killer = st.why && (TX.bosses[st.why] || TX.foes[st.why] || T('magic')), by = killer ? T('by', { n: killer }) : '';
-  $('#end h2').textContent = win ? T('winT', { m: mapNo(m) }) : gaveUp ? T('quitT') : T(st.endless ? 'nightT' : 'loseT');
+  $('#end h2').innerHTML = win ? T('winT', { m: mapNo(m) }).replace(/\S*\d-\d\S*/, '<span>$&</span>') : gaveUp ? T('quitT') : T(st.endless ? 'nightT' : 'loseT');
   $('#why').textContent = win ? (first ? (m + 1 < ALL ? T('winOpen', { m: mapNo(m + 1) }) : T('winAll', { n: ALL })) : T('winAgain')) : gaveUp ? T('quitSay') : by; $('#best').textContent = record ? T('record') : st.endless ? T('best', { t: time(save.long[d]) }) : `${st.night ? T('night') + ': ' : ''}${mapNo(m)} ${TX.areas[st.from]}, ${TX.diffs[d]}`;
   $('#twice').hidden = !(hasAd() && coins >= 20); $('#twice').innerHTML = `${SVG.film}<span>${T('twice')}</span>`;
   $('#score').innerHTML = [[time(Math.min(st.t, st.endless ? 1e9 : Math.max(st.t, 0))), 'sTime'], [st.lv, 'sLevel'], [st.kills, 'sKills'], ['+' + coins, 'sCoins']].map(([a, b]) => `<div><b ${b === 'sCoins' ? 'id="gain"' : ''}>${a}</b><br><span>${T(b)}</span></div>`).join('');
@@ -439,7 +439,9 @@ function finish(gaveUp) {
   $('#again').textContent = T(st.night ? 'play' : win && m + 1 < ALL ? 'next' : 'again'); gears(); show('end'); if (win) sfx.won();
 }
 function again() { if (mode !== 'end' || !settled(350)) return; start(save.hero); }
-function speak2(code) { save.lang = code; persist(); speak(code); document.documentElement.lang = code; for (const e of document.querySelectorAll('[data-t]')) e.textContent = T(e.dataset.t); for (const e of document.querySelectorAll('[data-l]')) e.setAttribute('aria-label', T(e.dataset.l)); $('#tongue').textContent = LANG[code].own; drawSound(); drawSpeed(); shown = ''; }
+function speak2(code) { save.lang = code; persist(); speak(code); document.documentElement.lang = code; for (const e of document.querySelectorAll('[data-t]')) e.textContent = T(e.dataset.t); for (const e of document.querySelectorAll('[data-l]')) e.setAttribute('aria-label', T(e.dataset.l)); $('#tongue').textContent = LANG[code].own; $('#tongue').dataset.code = code.toUpperCase(); drawSound(); drawSpeed(); shown = ''; }
+const tight = () => { const t = $('#tools'), b = $('#bank').getBoundingClientRect(); if (!b.width) return; t.classList.remove('short'); t.classList.toggle('short', innerHeight > innerWidth && b.right > t.getBoundingClientRect().left - 4); }; // on a narrow screen the name of the language makes room for a full purse
+if (window.ResizeObserver) { const o = new ResizeObserver(() => requestAnimationFrame(tight)); o.observe($('#bank')); o.observe($('#tools')); }
 function tongues(on) { $('#langs').hidden = !on; if (on) $('#langs').innerHTML = Object.keys(LANG).map(k => `<button data-lang="${k}" lang="${k}" aria-pressed="${k === save.lang}">${LANG[k].own}</button>`).join(''); }
 
 // ---------- input ----------
