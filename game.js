@@ -119,6 +119,10 @@ function beam(x, y, a, len, w, col, al) { const c = Math.cos(a), s = Math.sin(a)
 const DUST = { zombie: 'pqu', bat: 'BCD', skel: 'abw', ghost: 'stE', slime: 'opq', slimelet: 'opq', archer: 'amb', knight: 'wxy', spider: 'xyz', pumpkin: 'jil', shroom: 'lab', wolf: 'xyz', frost: 'stu', wisp: 'stu', yeti: 'Wst', mummy: 'abw', scarab: 'FEi', imp: 'lmn', crab: 'lma', slinger: 'Efg', toad: 'opq', witch: 'CDi', gazer: 'mja', raven: 'xyz', golem: 'wxE', jelly: 'ABC', moth: 'bcj', boar: 'fgh', puppet: 'bmu', seer: 'FEi', mole: 'fga' };
 function burst(x, y, cols, n, v = 60) { if (calm) n = Math.ceil(n / 3); if (fx.bits.length > 360) return; for (let i = 0; i < n; i++) { const a = Math.random() * TAU, s = v * (.3 + Math.random()); fx.bits.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 14, t: .25 + Math.random() * .3, c: C[cols[Math.floor(Math.random() * cols.length)]] || cols, s: Math.random() < .5 ? 2 : 1 }); } }
 const mark = (kind, x, y, t, more) => fx.marks.push({ kind, x, y, t, T: t, ...more });
+let tagFor = 0, newest = ''; function tag(k, lv, sec) { // the name of a weapon or an item, right under the slots
+  const e = $('#tag'), top = !!DUOS[k] || (!!WEAPONS[k] && lv > LAST); e.textContent = top ? called(k, lv) : T('gotLv', { a: about(k).name, n: lv }); e.classList.toggle('evo', top); e.hidden = false; tagFor = sec; hang();
+}
+const hang = () => { const low = q => $(q).getBoundingClientRect().bottom; $('#tag').style.top = Math.max(low('#fast'), low('#boss')) + 8 - $('#hud').getBoundingClientRect().top + 'px'; }; // below the bar of a boss too
 function say(text, sec = 3, loud = false) { const p = $('#say'); p.textContent = text; p.classList.add('on'); p.classList.toggle('loud', loud); sayFor = sec; }
 function once(k, text, sec) { if (save.seen[k]) return; save.seen[k] = 1; persist(); say(text, sec); }
 
@@ -289,12 +293,12 @@ function hud() {
   $('#xp i').style.transform = `scaleX(${Math.min(1, st.xp / st.need)})`; set('#xp b', T('level', { n: st.lv })); set('#clock', st.endless ? time(st.t) : `<small>${mapNo(st.from * MAPS + st.map)}</small>${time(Math.max(0, Math.ceil(LEN - st.t)))}`); $('#clock').classList.toggle('late', !st.endless && st.t > LEN - 10); set('#purse', px('coin', V.kit) + Math.floor(st.coins)); set('#kills', px('s_skull', V.kit * .8) + st.kills); kit();
   const B = st.foes.filter(e => e.boss && e.hp > 0).slice(0, 2), box = $('#boss'); box.hidden = !B.length; box.classList.toggle('two', B.length > 1);
   if (B.length) { [...box.children].forEach((d, i) => { const e = B[i]; d.hidden = !e; if (!e) return; const n = d.firstElementChild, v = TX.bosses[e.k]; if (n.textContent !== v) n.textContent = v; d.querySelector('i').style.transform = `scaleX(${Math.max(0, e.hp / e.max)})`; }); const late = B.filter(e => e.last); if (!st.endless && st.t >= LEN && late.length && !st.late) { st.late = true; say(T('overtime', { n: late.map(e => TX.bosses[e.k]).join(' + ') }), 4, true); } }
-  $('#dash i').style.transform = `scaleY(${Math.max(0, st.dashCd) / 2.4})`;
+  $('#dash i').style.transform = `scaleY(${Math.max(0, st.dashCd) / 2.4})`; if (!$('#tag').hidden) hang();
 }
 const drawSound = () => { for (const [c, k, on, off] of [['.sound', 'mute', 'loud', 'quiet'], ['.tune', 'still', 'note', 'rest']]) for (const b of document.querySelectorAll(c)) { b.innerHTML = SVG[save[k] ? off : on]; b.classList.toggle('dim', save[k]); b.setAttribute('aria-label', T(k === 'mute' ? 'effects' : 'music')); b.setAttribute('aria-pressed', !save[k]); } };
 
 // ---------- pages ----------
-function show(id) { document.body.dataset.page = id || 'play'; if (id) { $('#say').classList.remove('on'); sayFor = 0; } for (const k of ['camp', 'level', 'ad', 'boost', 'rise', 'chest', 'rest', 'end']) $('#' + k).hidden = k !== id; $('#title').hidden = id !== 'camp'; $('#hud').hidden = id === 'camp' || id === 'end'; openAt = performance.now(); hot = -1; hand.on = false; hand.id = null; $('#stick').hidden = true; }
+function show(id) { document.body.dataset.page = id || 'play'; if (id) { $('#say').classList.remove('on'); sayFor = 0; $('#tag').hidden = true; } for (const k of ['camp', 'level', 'ad', 'boost', 'rise', 'chest', 'rest', 'end']) $('#' + k).hidden = k !== id; $('#title').hidden = id !== 'camp'; $('#hud').hidden = id === 'camp' || id === 'end'; openAt = performance.now(); hot = -1; hand.on = false; hand.id = null; $('#stick').hidden = true; }
 function camp() {
   mode = 'camp'; playing(false); st = demo(); fx.nums = []; fx.marks = []; fx.bits = []; fx.trail = []; red = white = shake = slow = 0; V.dark = null; show('camp'); page();
   const r = $('#camp').getBoundingClientRect(), u = V.s / V.d; if (V.tall) { V.ox = 0; V.oy = ((r.top + V.H * .13) / 2 - V.H / 2) / u + 8; } else { V.ox = (r.left / 2 - V.W / 2) / u; V.oy = V.h * .16; } V.dark = null;
@@ -362,7 +366,7 @@ function go() {
   wake(); if (!save.own.includes(look)) { if (HEROES[look].star) { window.SHOPX?.open(); return; } const c = HEROES[look].cost; if (save.coins < c) return; save.coins -= c; save.own.push(look); save.hero = look; persist(); sfx.buy(); white = .6; page(); return; }
   save.hero = look; start(look);
 }
-function begin(s) { st = s; V.ox = V.oy = 0; V.dark = null; fx.nums = []; fx.marks = []; fx.bits = []; fx.trail = []; shown = ''; acc = 0; beat = 0; speed = save.speed; drawSpeed(); mode = 'play'; show(null); hud(); playing(true); sayFor = 0; $('#say').classList.remove('on'); }
+function begin(s) { st = s; V.ox = V.oy = 0; V.dark = null; fx.nums = []; fx.marks = []; fx.bits = []; fx.trail = []; shown = ''; acc = 0; beat = 0; speed = save.speed; drawSpeed(); mode = 'play'; show(null); hud(); playing(true); sayFor = 0; $('#say').classList.remove('on'); $('#tag').hidden = true; newest = ''; }
 
 const change = (k, i) => { // what the next level of a weapon really changes
   const W = WEAPONS[k], out = [T('upDmg', { n: Math.round((W.dmg[i] / W.dmg[i - 1] - 1) * 100) })]; if (W.n[i] > W.n[i - 1]) out.push(k === 'shovel' ? T('upBoth') : T('upMore', { n: W.n[i] - W.n[i - 1] })); if (W.pierce && W.pierce[i] > W.pierce[i - 1]) out.push(T(k === 'bones' ? 'upBounce' : 'upThrough')); if (W.size && W.size[i] > W.size[i - 1]) out.push(T('upBig')); if (W.cd[i] < W.cd[i - 1]) out.push(T('upFast')); return out.slice(0, 3).join(TX.code === 'zh' || TX.code === 'ja' ? '、' : ', ');
@@ -388,7 +392,7 @@ const settled = ms => performance.now() - openAt > ms;
 function take(i) { if (mode !== 'level' || !settled(260) || !st.choice?.[i]) return; const k = st.choice[i]; if (!SIM.special(k)) { sfx.pick(); SIM.pick(st, i); resume(); return; }
   const d = DUOS[k], g = d ? k : k.slice(1); sfx[d ? 'join' : 'evo'](); SIM.pick(st, i); learn(g); resume(); white = .8; mark('up', 0, 0, .6); if (mode === 'play') say(d ? TX.duos[g].name + '!' : T('nowIs', { a: TX.guns[g].name, b: TX.guns[g].evo }), 2.6, true);
 }
-const learn = k => { st.evos = (st.evos || 0) + 1; if (!save.made.includes(k)) { save.made.push(k); persist(); } }; // the guide shows what has been made once
+const learn = k => { newest = k; st.evos = (st.evos || 0) + 1; if (!save.made.includes(k)) { save.made.push(k); persist(); } }; // the guide shows what has been made once
 function reroll(i) { if (mode === 'level' && settled(180) && SIM.reroll(st, i)) { sfx.whirl(); offer(i); } }
 function watch(i) { // an ad for one more swap of this card
   if (mode !== 'level' || !settled(180) || !canAd() || !SIM.spare(st)) return;
@@ -405,7 +409,7 @@ function video(after, shut) { // one rewarded ad; after(paid, why) runs once, wh
 function rise(why) { mode = 'rise'; playing(false); $('#risesay').textContent = why || T('riseSay'); $('#riseon').innerHTML = `${SVG.film}<span>${T('swapAd')}</span>`; $('#riseon').hidden = !hasAd(); show('rise'); }
 function riseUp() { if (mode === 'rise' && settled(400) && hasAd()) video((paid, why) => { if (!paid) return rise(why); st.risen = true; SIM.raise(st); drain(); mode = 'play'; show(null); hud(); playing(true); }, 'riseNo'); }
 function twice() { if (mode === 'end' && settled(400) && hasAd() && st.last && !st.twice) video((paid, why) => { mode = 'end'; if (paid) { st.twice = true; save.coins += st.last; persist(); sfx.coin(); $('#gain').textContent = '+' + st.last * 2; $('#twice').hidden = true; $('#best').textContent = T('twiceOn'); gears(); } else if (why) $('#best').textContent = why; show('end'); }, 'back'); }
-function resume() { drain(); if (st.choice) return offer(); if (st.chest) return loot(); mode = 'play'; show(null); hud(); st.inv = Math.max(st.inv, .5); }
+function resume() { drain(); if (st.choice) return offer(); if (st.chest) return loot(); mode = 'play'; show(null); hud(); if (st.guns[newest]) tag(newest, st.guns[newest], 6); newest = ''; st.inv = Math.max(st.inv, .5); }
 function loot() {
   mode = 'chest'; const { got, coins } = st.chest, evo = got.find(q => q.evo), duo = got.find(q => q.duo); $('#chest img').outerHTML = px('chest', 5); $('#chest h2').textContent = T(duo ? 'joined' : evo ? 'evolved' : got.length > 1 ? 'chest3' : 'chest1');
   for (const q of [evo, duo]) if (q) learn(q.k);
@@ -467,8 +471,12 @@ addEventListener('keydown', e => {
   else if (mode === 'camp') { if (k === 'Enter' && !(document.activeElement instanceof HTMLButtonElement)) { e.preventDefault(); go(); } if (k === 'Escape') { if (!$('#langs').hidden) tongues(false); else if (tab !== 'heroes') turn('heroes'); } if (tab === 'where' && (k === 'ArrowLeft' || k === 'ArrowRight')) roam(k === 'ArrowLeft' ? -1 : 1); else if (tab === 'heroes' && (k === 'ArrowLeft' || k === 'ArrowRight')) { const a = Object.keys(HEROES).filter(seen), i = a.indexOf(look) + (k === 'ArrowLeft' ? -1 : 1); if (a[i]) choose(a[i]); } }
 });
 addEventListener('keyup', e => keys.delete(e.code || e.key));
+function nameSlot(e) { // a touch on one of the eight slots tells what it holds
+  const r = $('#kit').getBoundingClientRect(), x = (e.clientX - r.left + 4) / (r.width + 8), y = (e.clientY - r.top + 4) / (r.height + 8); if (!(x >= 0 && x < 1 && y >= 0 && y < 1)) return false;
+  const q = Object.entries(y < .5 ? st.guns : st.pas)[Math.floor(x * 4)]; if (!q) return false; tag(...q, 3); return true;
+}
 cv.addEventListener('pointerdown', e => {
-  wake(); if (e.pointerType !== 'mouse') document.body.classList.add('touch'); if (mode !== 'play') return; e.preventDefault();
+  wake(); if (e.pointerType !== 'mouse') document.body.classList.add('touch'); if (mode !== 'play') return; e.preventDefault(); const named = nameSlot(e); if (named && hand.id !== null) return; // the second finger did not mean to dash
   if (hand.id !== null && hand.id !== e.pointerId) { wantDash = true; return; } if (e.button === 2) { wantDash = true; return; }
   Object.assign(hand, { id: e.pointerId, on: true, mouse: e.pointerType === 'mouse', x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY }); if (!hand.mouse) { const s = $('#stick'); s.hidden = false; s.style.left = e.clientX + 'px'; s.style.top = e.clientY + 'px'; s.firstChild.style.transform = ''; }
 });
@@ -525,7 +533,7 @@ function tick(now) {
     for (const k of ['bits', 'nums', 'marks', 'trail']) if (fx[k].some(o => o.t <= 0)) fx[k] = fx[k].filter(o => o.t > 0);
     shake = shake < .3 ? 0 : shake * (1 - Math.min(1, 8 * rawDt)); red = Math.max(0, red - rawDt * 3); white = Math.max(0, white - rawDt * 2);
   }
-  if (sayFor > 0 && (sayFor -= rawDt) <= 0) $('#say').classList.remove('on');
+  if (sayFor > 0 && (sayFor -= rawDt) <= 0) $('#say').classList.remove('on'); if (tagFor > 0 && (tagFor -= rawDt) <= 0) $('#tag').hidden = true;
   draw();
 }
 $('#pause').innerHTML = SVG.pause; $('#flag').innerHTML = px('star', 1.6); $('#less').innerHTML = SVG.left; $('#more').innerHTML = SVG.right; $('#dash img').outerHTML = px('boots', 4); speak2(save.lang);
