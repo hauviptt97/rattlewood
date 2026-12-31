@@ -298,7 +298,7 @@ function hud() {
 const drawSound = () => { for (const [c, k, on, off] of [['.sound', 'mute', 'loud', 'quiet'], ['.tune', 'still', 'note', 'rest']]) for (const b of document.querySelectorAll(c)) { b.innerHTML = SVG[save[k] ? off : on]; b.classList.toggle('dim', save[k]); b.setAttribute('aria-label', T(k === 'mute' ? 'effects' : 'music')); b.setAttribute('aria-pressed', !save[k]); } };
 
 // ---------- pages ----------
-function show(id) { document.body.dataset.page = id || 'play'; if (id) { $('#say').classList.remove('on'); sayFor = 0; $('#tag').hidden = true; } for (const k of ['camp', 'level', 'ad', 'boost', 'rise', 'chest', 'rest', 'end']) $('#' + k).hidden = k !== id; $('#title').hidden = id !== 'camp'; $('#hud').hidden = id === 'camp' || id === 'end'; openAt = performance.now(); hot = -1; hand.on = false; hand.id = null; $('#stick').hidden = true; }
+function show(id) { document.body.dataset.page = id || 'play'; if (id) { $('#say').classList.remove('on'); sayFor = 0; $('#tag').hidden = true; } for (const k of ['camp', 'level', 'ad', 'boost', 'rise', 'chest', 'rest', 'end']) $('#' + k).hidden = k !== id; $('#title').hidden = id !== 'camp'; $('#hud').hidden = id === 'camp' || id === 'end'; openAt = performance.now(); if (id === 'level' || id === 'chest') pin(); hot = -1; hand.on = false; hand.id = null; $('#stick').hidden = true; }
 function camp() {
   mode = 'camp'; playing(false); st = demo(); fx.nums = []; fx.marks = []; fx.bits = []; fx.trail = []; red = white = shake = slow = 0; V.dark = null; show('camp'); page();
   const r = $('#camp').getBoundingClientRect(), u = V.s / V.d; if (V.tall) { V.ox = 0; V.oy = ((r.top + V.H * .13) / 2 - V.H / 2) / u + 8; } else { V.ox = (r.left / 2 - V.W / 2) / u; V.oy = V.h * .16; } V.dark = null;
@@ -426,9 +426,11 @@ function boost(why) { mode = 'boost'; playing(false); $('#boostsay').textContent
 function ride(n) { race(n); mode = 'play'; show(null); playing(true); }
 function buyFast() { if (mode === 'boost' && settled(180) && hasAd()) video((paid, why) => { if (!paid) return boost(why); st.x3 = true; ride(3); }, 'adShut'); }
 
-function pause() { if (mode !== 'play') return; mode = 'rest'; playing(false); $('#have').innerHTML = [...Object.entries(st.guns), ...Object.entries(st.pas)].map(([k, lv]) => DUOS[k] || (WEAPONS[k] && lv > LAST) ? `<span>${px(pic(k, lv), 2)}<small>${called(k, lv)}</small></span>` : `<span>${px(k, 2)}<small>${T('level', { n: lv })}</small></span>`).join(''); leaf(false); show('rest'); keep(); }
+let under = 'play'; // what the pause menu covers: the fight, or the cards or the chest that wait for an answer
+function pause(asked) { if (mode !== 'play' && !(asked && (mode === 'level' || mode === 'chest') && settled(180))) return; under = mode; mode = 'rest'; playing(false); $('#have').innerHTML = [...Object.entries(st.guns), ...Object.entries(st.pas)].map(([k, lv]) => DUOS[k] || (WEAPONS[k] && lv > LAST) ? `<span>${px(pic(k, lv), 2)}<small>${called(k, lv)}</small></span>` : `<span>${px(k, 2)}<small>${T('level', { n: lv })}</small></span>`).join(''); leaf(false); show('rest'); keep(); }
 function leaf(on) { $('#rest .box').classList.toggle('reading', on); $('#notes').innerHTML = on ? book() : ''; $('#notes').scrollTop = 0; $('#book').textContent = T(on ? 'back' : 'guide'); }
-function unpause() { if (mode !== 'rest') return; mode = 'play'; show(null); playing(true); }
+function unpause() { if (mode !== 'rest') return; mode = under; show(under === 'play' ? null : under); playing(true); }
+function pin() { const at = $('#pause').getBoundingClientRect(); for (const b of document.querySelectorAll('.hold')) { Object.assign(b.style, { left: at.left + 'px', top: at.top + 'px', width: at.width + 'px', height: at.height + 'px' }); b.hidden = [...b.parentNode.querySelectorAll('.slot, .box')].some(e => { const r = e.getBoundingClientRect(); return r.width && r.right > at.left - 4 && r.left < at.right + 4 && r.top < at.bottom + 4 && r.bottom > at.top - 4; }); } } // the same button in the same place, above the veil
 function keep() { if (st && !st.demo && !st.paid) save.bank = Math.round(st.coins); persist(); } // coins survive a closed tab
 function finish(gaveUp) {
   const d = st.diff, m = st.from * MAPS + st.map, win = st.won, first = win && !st.night && save.prog[d] === m; today(); const prize = win && st.night && !save.day.night ? st.night.pay : 0, gift = (first ? SIM.gift(m, d) : 0) + prize, coins = Math.round(st.coins) + gift, was = stars(st.hero); playing(false); if (prize) save.day.night = 1;
@@ -463,6 +465,7 @@ addEventListener('keydown', e => {
   else if (mode === 'rise') { if (k === 'Escape' && settled(400)) finish(false); }
   else if (mode === 'rest') { if ((k === 'Escape' || k === 'KeyP') && $('#rest .reading')) leaf(false); else if (k === 'Escape' || k === 'KeyP' || (k === 'Enter' && !$('#rest .reading'))) { e.preventDefault(); unpause(); } }
   else if (mode === 'level') {
+    if (k === 'Escape' || k === 'KeyP') return pause(true);
     const n = '1234'.indexOf(e.key); if (n >= 0 && e.key.length === 1) return take(n); const c = document.querySelectorAll('.card'), d = MOVE[k]; if (d && settled(260)) { hot = (hot + (hot < 0 ? (d[0] + d[1] < 0 ? 0 : 1) : d[0] + d[1]) + c.length) % c.length; c.forEach((q, i) => q.classList.toggle('hot', i === hot)); }
     if ((k === 'Enter' || k === 'Space') && hot >= 0) { e.preventDefault(); take(hot); } if (k === 'KeyR') { const i = hot >= 0 ? hot : st.rolls.findIndex(n => n > 0); if (i >= 0) { if (st.rolls[i] > 0) reroll(i); else watch(i); } }
   } else if (mode === 'ad') { if (k === 'Escape' && AD === 'test') watch.stop?.(); }
@@ -490,7 +493,7 @@ $('#dash').addEventListener('pointerdown', e => { e.preventDefault(); e.stopProp
 function toggle(k) { if (k) save[k] = !save[k]; else save.mute = save.still = !(save.mute && save.still); loud(); persist(); drawSound(); }
 function choose(k) { look = k; if (save.own.includes(k)) { save.hero = k; persist(); } st = demo(); fx.marks = []; V.dark = null; page(); }
 const click = (sel, fn) => $(sel).addEventListener('click', e => { wake(); fn(e); e.currentTarget?.blur?.(); });
-for (const b of document.querySelectorAll('.sound, .tune')) b.addEventListener('click', () => { wake(); toggle(b.classList.contains('tune') ? 'still' : 'mute'); b.blur(); }); click('#pause', pause); click('#fast', faster); click('#x3', buyFast); click('#boost .row', e => { const n = +e.target.dataset.pace; if (n && mode === 'boost') ride(n); }); click('#play', go); click('#riseon', riseUp); click('#riseno', () => { if (mode === 'rise' && settled(400)) finish(false); }); click('#twice', twice); $('#goals').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (b && !b.disabled) { wake(); claim(b.dataset.claim); } }); click('#back', unpause); click('#quit', () => { if (mode === 'rest') finish(true); }); click('#again', again); click('#home', () => { if (settled(350)) { look = save.hero; view = spot().area; camp(); } }); click('#adskip', () => watch.stop?.()); for (const b of document.querySelectorAll('.gear')) b.addEventListener('click', () => { wake(); pack = !pack; sfx.tok(); gears(); b.blur(); });
+for (const b of document.querySelectorAll('.sound, .tune')) b.addEventListener('click', () => { wake(); toggle(b.classList.contains('tune') ? 'still' : 'mute'); b.blur(); }); click('#pause', pause); for (const b of document.querySelectorAll('.hold')) b.addEventListener('click', () => { wake(); pause(true); }); click('#fast', faster); click('#x3', buyFast); click('#boost .row', e => { const n = +e.target.dataset.pace; if (n && mode === 'boost') ride(n); }); click('#play', go); click('#riseon', riseUp); click('#riseno', () => { if (mode === 'rise' && settled(400)) finish(false); }); click('#twice', twice); $('#goals').addEventListener('click', e => { const b = e.target.closest('[data-claim]'); if (b && !b.disabled) { wake(); claim(b.dataset.claim); } }); click('#back', unpause); click('#quit', () => { if (mode === 'rest') finish(true); }); click('#again', again); click('#home', () => { if (settled(350)) { look = save.hero; view = spot().area; camp(); } }); click('#adskip', () => watch.stop?.()); for (const b of document.querySelectorAll('.gear')) b.addEventListener('click', () => { wake(); pack = !pack; sfx.tok(); gears(); b.blur(); });
 click('#chest', e => { if (e.target.closest('.main')) shut(); });
 click('#book', () => leaf(!$('#rest .reading'))); click('#tongue', () => tongues($('#langs').hidden)); click('#langs', e => { const b = e.target.closest('button'); if (b) { speak2(b.dataset.lang); tongues(false); page(); } });
 function turn(to) { tab = to; if (to === 'where') { view = spot().area; V.dark = null; } page(); }
@@ -505,7 +508,7 @@ click('#shop', e => { const b = e.target.closest('button'); if (!b) return; cons
 for (const k of ['#guide', '#notes']) $(k).addEventListener('click', e => { if (e.target.closest('[data-teach]')) { wake(); if (mode === 'rest') { leaf(false); unpause(); } else turn('heroes'); TOUR.again(); } }); // read the first steps once more
 for (const b of document.querySelectorAll('.tabs button')) b.addEventListener('click', () => { wake(); turn(b.dataset.tab); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { pause(); keep(); ac?.suspend?.(); } else if (ac) ac.resume(); }); addEventListener('blur', () => { keys.clear(); pause(); }); addEventListener('pagehide', keep);
-let resizeAt = 0; addEventListener('resize', () => { clearTimeout(resizeAt); resizeAt = setTimeout(() => { layout(); if (mode === 'camp') camp(); else { shown = ''; hud(); } }, 80); });
+let resizeAt = 0; addEventListener('resize', () => { clearTimeout(resizeAt); resizeAt = setTimeout(() => { layout(); if (mode === 'camp') camp(); else { shown = ''; hud(); pin(); } }, 80); });
 
 function coach() { // short hints during a run, each shown once ever; the first steps are in lessons.js
   if (sayFor > 0) return; // never talks over something that just happened
@@ -536,7 +539,7 @@ function tick(now) {
   if (sayFor > 0 && (sayFor -= rawDt) <= 0) $('#say').classList.remove('on'); if (tagFor > 0 && (tagFor -= rawDt) <= 0) $('#tag').hidden = true;
   draw();
 }
-$('#pause').innerHTML = SVG.pause; $('#flag').innerHTML = px('star', 1.6); $('#less').innerHTML = SVG.left; $('#more').innerHTML = SVG.right; $('#dash img').outerHTML = px('boots', 4); speak2(save.lang);
+for (const b of document.querySelectorAll('#pause, .hold')) b.innerHTML = SVG.pause; $('#flag').innerHTML = px('star', 1.6); $('#less').innerHTML = SVG.left; $('#more').innerHTML = SVG.right; $('#dash img').outerHTML = px('boots', 4); speak2(save.lang);
 document.body.classList.toggle('touch', matchMedia('(pointer: coarse)').matches);
 layout(); camp(); document.fonts?.ready.then(() => { if (mode === 'camp') camp(); }); requestAnimationFrame(tick);
 window.rattle = { get TOUR() { return TOUR; }, get st() { return st; }, set st(v) { st = v; }, get mode() { return mode; }, set pace(v) { pace = v; }, get speed() { return speed; }, save, V, fx, portal, begin, fresh, finish, camp, wanted, turn, today, claim, tonight, rise, roam, page, get pack() { return pack; }, speak: c => { speak2(c); if (mode === 'camp') page(); }, spot }; // used by the test scripts

@@ -128,6 +128,7 @@ button:focus-visible { outline: var(--u) solid var(--gold); outline-offset: var(
 
 /* ---- pages over the field ---- */
 .over { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--t) * .9); padding: 14px; background: rgba(13, 14, 26, .62); overflow-y: auto; touch-action: pan-y; }
+.over > .hold { position: fixed; color: var(--ink); }
 .over > h2 { font-size: calc(var(--t) * 3); color: var(--gold); line-height: 1; }
 #cards { display: flex; gap: calc(var(--t) * 1); justify-content: center; }
 .slot { display: flex; flex-direction: column; align-items: center; gap: calc(var(--t) * .7); } .slot .card { flex: 1 1 auto; } .still .card { animation: none; }
