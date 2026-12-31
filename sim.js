@@ -719,7 +719,7 @@ const SIM = (() => {
     if (st.foes.some(e => e.hp <= 0)) st.foes = st.foes.filter(e => e.hp > 0);
     st.boss = 0; for (const e of st.foes) if (e.boss) st.boss = e.id;
     if (st.over) return;
-    if (st.xp >= st.need) { st.xp -= st.need; st.lv++; st.need = need(st.lv); deal(st); ev(st, { e: 'level' }); }
+    if (st.xp >= st.need && !st.hush) { st.xp -= st.need; st.lv++; st.need = need(st.lv); deal(st); ev(st, { e: 'level' }); }
   }
 
   // ---------- a player who knows what they are doing ---------- used on the title screen and by the balance test

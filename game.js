@@ -74,6 +74,7 @@ const TUNE = [0, 2, -3, 4, -1, 3, -5], MUSIC = Music(SONGS, { ctx: () => ac, out
 
 // ---------- state ----------
 let TOUR = null; // the guided tour, lessons.js
+const QUICK = !window.Shell; // on the web a newcomer lands in the first night at once and nothing goes dark there. The Android app still opens on the heroes
 let mode = 'camp', st = null, acc = 0, slow = 0, shake = 0, clock = 0, red = 0, white = 0, sayFor = 0, openAt = 0, hot = -1, look = save.hero, tab = 'heroes', view = spot().area, endIn = 0, bankAt = 0, pace = 1, speed = 1;
 const V = { W: 0, H: 0, d: 1, s: 3, w: 0, h: 0, ox: 0, oy: 0, dark: null, tall: false }, fx = { bits: [], nums: [], marks: [], trail: [], weather: [] };
 const keys = new Set(), hand = { id: null, x0: 0, y0: 0, x: 0, y: 0, on: false, mouse: false }; let wantDash = false;
@@ -521,9 +522,9 @@ function coach() { // short hints during a run, each shown once ever; the first 
 let then = performance.now();
 function tick(now) {
   requestAnimationFrame(tick); // first, so one bad frame cannot stop the game for good
-  const rawDt = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; if (mode !== 'rest') clock += rawDt; if (TOUR?.tick(now)) { $('#say').classList.remove('on'); sayFor = 0; }
+  const rawDt = Math.min(.05, Math.max(0, (now - then) / 1000)); then = now; if (mode !== 'rest') clock += rawDt; if (TOUR?.tick(now) && TOUR.now && !(TOUR.soft && $('#say').classList.contains('loud'))) { $('#say').classList.remove('on'); sayFor = 0; } if (st.hush) { st.hp = st.max; st.xp = Math.min(st.xp, st.need - 1); if (keys.size || hand.on || wantDash) { st.hush = false; save.runs++; persist(); } }
   if (mode === 'play' && !TOUR?.still) {
-    acc += rawDt * (slow > 0 ? .3 : 1) * pace * speed; slow = Math.max(0, slow - rawDt);
+    acc += rawDt * (slow > 0 ? .3 : 1) * (st.hush && st.t > 1.6 ? .12 : 1) * pace * speed; slow = Math.max(0, slow - rawDt);
     const t0 = performance.now(), fast = speed > 1 && pace === 1; let n = 0; // a slow device drops the extra speed instead of the frame rate
     while (acc >= DT) { if (fast && ++n > 3 && performance.now() - t0 > 14) { acc = 0; break; } acc -= DT; SIM.step(st, DT, wanted()); if (st.dash > 0 && Math.floor(st.t * 60) % 2 === 0) fx.trail.push({ x: st.x, y: st.y, f: st.fx < 0, t: .22 }); if (st.choice || st.chest || st.over) { acc = 0; break; } }
     drain(); hud(); coach(); if ((bankAt -= rawDt) <= 0) { bankAt = 4; keep(); }
@@ -541,5 +542,6 @@ function tick(now) {
 }
 for (const b of document.querySelectorAll('#pause, .hold')) b.innerHTML = SVG.pause; $('#flag').innerHTML = px('star', 1.6); $('#less').innerHTML = SVG.left; $('#more').innerHTML = SVG.right; $('#dash img').outerHTML = px('boots', 4); speak2(save.lang);
 document.body.classList.toggle('touch', matchMedia('(pointer: coarse)').matches);
-layout(); camp(); document.fonts?.ready.then(() => { if (mode === 'camp') camp(); }); requestAnimationFrame(tick);
+layout(); if (QUICK && !save.runs) { begin(fresh(save.hero, { ...spot(), gear: {} })); st.hush = true; } else camp(); // hush: until the player moves that first night crawls, does not count as a run, and neither hurts nor levels up
+document.fonts?.ready.then(() => { if (mode === 'camp') camp(); }); requestAnimationFrame(tick);
 window.rattle = { get TOUR() { return TOUR; }, get st() { return st; }, set st(v) { st = v; }, get mode() { return mode; }, set pace(v) { pace = v; }, get speed() { return speed; }, save, V, fx, portal, begin, fresh, finish, camp, wanted, turn, today, claim, tonight, rise, roam, page, get pack() { return pack; }, speak: c => { speak2(c); if (mode === 'camp') page(); }, spot }; // used by the test scripts
