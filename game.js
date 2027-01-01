@@ -390,7 +390,7 @@ function offer(only) { // only: the one card that was just swapped; the others s
   const note = $('#adnote'); note.hidden = !(ad && st.rolls.some((n, i) => n <= 0 && !SIM.special(st.choice[i]))); note.textContent = T('adNote', { n: st.ads }); show('level');
 }
 const settled = ms => performance.now() - openAt > ms;
-function take(i) { if (mode !== 'level' || !settled(260) || !st.choice?.[i]) return; const k = st.choice[i]; if (!SIM.special(k)) { sfx.pick(); SIM.pick(st, i); resume(); return; }
+function take(i) { if (mode !== 'level' || !settled(260) || !st.choice?.[i]) return; const k = st.choice[i]; st.gap = .9 * speed; /* two levels at once: the cards close and the fight goes on for a moment before the next ones */ if (!SIM.special(k)) { sfx.pick(); SIM.pick(st, i); resume(); return; }
   const d = DUOS[k], g = d ? k : k.slice(1); sfx[d ? 'join' : 'evo'](); SIM.pick(st, i); learn(g); resume(); white = .8; mark('up', 0, 0, .6); if (mode === 'play') say(d ? TX.duos[g].name + '!' : T('nowIs', { a: TX.guns[g].name, b: TX.guns[g].evo }), 2.6, true);
 }
 const learn = k => { newest = k; st.evos = (st.evos || 0) + 1; if (!save.made.includes(k)) { save.made.push(k); persist(); } }; // the guide shows what has been made once
